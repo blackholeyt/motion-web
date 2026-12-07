@@ -825,6 +825,16 @@
   background: var(--completed-surface);
 }
 
+/* In the focus view the panel is its own row between the set progress and the cards. */
+.focusRest {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: min(560px, calc(100% - var(--safe-left) - var(--safe-right) - 32px));
+  margin: 6px auto 0;
+  flex: none;
+}
+
 .restRing {
   flex: none;
   width: 44px;

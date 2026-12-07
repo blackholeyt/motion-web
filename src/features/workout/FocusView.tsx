@@ -6,7 +6,7 @@ import { useT } from '../../i18n'
 import { Menu } from '../../ui/controls'
 import type { WorkoutContext } from './engine'
 import { currentSetIndex, indexAtScroll, nextOpenIndex, segmentGroups } from './focus'
-import { RestPanel, useRestTimer, type RestTimer } from './RestTimerBar'
+import { RestPanel, useRestTimer } from './RestTimerBar'
 import type { History, Session } from './session'
 import { setViewProps } from './setActions'
 import { useSetInputs, type SetRowHandle, type SetViewProps } from './useSetInputs'
@@ -101,14 +101,14 @@ export function FocusView({ session, history, context, rowRefs, recordOpen, rest
   const blurOnEnter = () => (document.activeElement as HTMLElement | null)?.blur()
 
   // Keyboard on a computer: ↑/↓ (or K/J) change the card, Enter completes it. Typing in a field is left alone.
-  const keyState = useRef({ active, rows, complete })
-  keyState.current = { active, rows, complete }
+  const keyState = useRef({ active, rows })
+  keyState.current = { active, rows }
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return
       if (target && (target.closest('input, textarea, select, [role="menu"], [role="dialog"], [role="alertdialog"]') || target.isContentEditable)) return
-      const { active: index, rows: current, complete: completeSet } = keyState.current
+      const { active: index, rows: current } = keyState.current
       if (event.key === 'ArrowDown' || event.key === 'j') {
         event.preventDefault()
         scrollToIndex(Math.min(current.length - 1, index + 1), true)
@@ -119,7 +119,8 @@ export function FocusView({ session, history, context, rowRefs, recordOpen, rest
         const row = current[index]
         if (!row || row.set.is_skipped) return
         event.preventDefault()
-        void rowRefs.current?.get(row.set.id)?.flush().then(() => completeSet(row.set.id))
+        // Same as the card's check button, so grey suggestions from last time are taken over.
+        void rowRefs.current?.get(row.set.id)?.complete()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -169,6 +170,8 @@ export function FocusView({ session, history, context, rowRefs, recordOpen, rest
           <ChevronDown size={22} aria-hidden="true" />
         </button>
       </div>
+      {/* The rest timer sits above the cards, so it never makes a card taller than the screen. */}
+      {restTimer && <RestPanel workoutID={session.workout.id} rest={rest} onNotifications={onNotifications} className={styles.focusRest} />}
       <div className={styles.focusFrame}>
         <div
           ref={scroller}
@@ -193,8 +196,6 @@ export function FocusView({ session, history, context, rowRefs, recordOpen, rest
               total={rows.length}
               active={index === active}
               following={rows[index + 1]}
-              rest={restTimer && index === active ? rest : null}
-              onNotifications={onNotifications}
             />
           ))}
         </div>
@@ -208,9 +209,6 @@ interface CardProps extends SetViewProps {
   total: number
   active: boolean
   following: Row | undefined
-  /** The running rest, shown on the card on screen only. */
-  rest: RestTimer | null
-  onNotifications: () => void
 }
 
 /** One set as a big card: name, progress, last time, large inputs and a big check button. */
@@ -237,7 +235,6 @@ const FocusCard = forwardRef<SetRowHandle, CardProps>(function FocusCard(props, 
           </span>
           <Menu label={inputs.kindLabel} icon={<Ellipsis size={18} />} items={inputs.menuItems} />
         </div>
-        {props.rest && <RestPanel workoutID={set.workout_id} rest={props.rest} onNotifications={props.onNotifications} />}
         <div>
           <h2 id={`focus-title-${set.id}`} className={styles.focusTitle}>
             {exercise.exercise_name}
