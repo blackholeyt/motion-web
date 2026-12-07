@@ -53,7 +53,8 @@ export async function loadHistory(identities: Set<string>, before: string | null
   for (const workout of workouts) {
     if (latest.size === identities.size) break
     const exercises = live(await db.workout_exercises.where('workout_id').equals(workout.id).toArray()).filter(
-      (exercise) => !exercise.is_history_only && !exercise.is_removed && identities.has(identityKey(exercise)) && !latest.has(identityKey(exercise)),
+      // History-only exercises are left out of progress statistics, but last time's values still help when logging them.
+      (exercise) => !exercise.is_removed && identities.has(identityKey(exercise)) && !latest.has(identityKey(exercise)),
     )
     if (exercises.length === 0) continue
     const sets = live(await db.set_logs.where('workout_id').equals(workout.id).toArray())
@@ -89,6 +90,13 @@ export function workingPosition(row: Row, exerciseRows: Row[]): number {
 export function previousFor(row: Row, session: Session, history: History): HistoricalSet | undefined {
   if (row.set.is_warm_up) return undefined
   const exerciseRows = session.all.find(({ exercise }) => exercise.id === row.exercise.id)?.rows ?? []
-  const previous = history.get(identityKey(row.exercise))?.get(workingPosition(row, exerciseRows))
+  const snapshots = history.get(identityKey(row.exercise))
+  if (!snapshots || snapshots.size === 0) return undefined
+  const position = workingPosition(row, exerciseRows)
+  // Same position as last time; if that set was not done (fewer sets, skipped), the nearest earlier one, else the nearest later one.
+  const positions = [...snapshots.keys()]
+  const earlier = positions.filter((candidate) => candidate <= position)
+  const fallback = earlier.length > 0 ? Math.max(...earlier) : Math.min(...positions)
+  const previous = snapshots.get(position) ?? snapshots.get(fallback)
   return previous?.measurement === row.exercise.measurement ? previous : undefined
 }

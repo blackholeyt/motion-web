@@ -133,10 +133,10 @@ export function RestTimerBar({ workout, onNotifications }: { workout: Workout; o
 }
 
 /**
- * The rest in the focus view: a big countdown with a ring on the card you look at between sets.
+ * The rest in the focus view: a big countdown with a ring above the set cards.
  * The timer itself (useRestTimer) runs once in the focus view; this only shows it.
  */
-export function RestPanel({ workoutID, rest, onNotifications }: { workoutID: string; rest: RestTimer; onNotifications: () => void }) {
+export function RestPanel({ workoutID, rest, onNotifications, className = '' }: { workoutID: string; rest: RestTimer; onNotifications: () => void; className?: string }) {
   const { t } = useT()
   const { state, shown } = rest
   if (shown.phase === 'idle') return null
@@ -145,7 +145,7 @@ export function RestPanel({ workoutID, rest, onNotifications }: { workoutID: str
   const radius = 22
   const circumference = 2 * Math.PI * radius
   return (
-    <div className={`${styles.restPanel} ${running ? '' : styles.restPanelDone}`} data-testid="restPanel">
+    <div className={`${styles.restPanel} ${running ? '' : styles.restPanelDone} ${className}`} data-testid="restPanel">
       <svg className={styles.restRing} viewBox="0 0 52 52" aria-hidden="true">
         <circle cx="26" cy="26" r={radius} className={styles.restRingTrack} />
         <circle cx="26" cy="26" r={radius} className={styles.restRingValue} strokeDasharray={circumference} strokeDashoffset={circumference * (1 - progress)} />

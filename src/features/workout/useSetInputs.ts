@@ -8,6 +8,8 @@ import type { WorkoutContext } from './engine'
 export interface SetRowHandle {
   /** Writes pending keystrokes before an action that depends on them. */
   flush: () => Promise<void>
+  /** Completes the set like its check button (pending input and suggestions included). */
+  complete: () => Promise<void>
   focusQuantity: () => void
 }
 
@@ -92,7 +94,31 @@ export function useSetInputs(props: SetViewProps, handle: ForwardedRef<SetRowHan
     }, SAVE_DELAY_MS)
   }
 
-  useImperativeHandle(handle, () => ({ flush, focusQuantity: () => quantityRef.current?.focus() }))
+  /**
+   * Writes pending keystrokes, fills fields that still only show last time's value (grey
+   * placeholder) with that value, then toggles completion. Resolves when the toggle is done.
+   */
+  const complete = async () => {
+    await flush()
+    const { quantity: typedQuantity, reps: typedReps } = latest.current
+    const open = !set.is_completed && !skipped && !!previous
+    const quantityEmpty = typedQuantity.trim() === ''
+    const repsEmpty = !showReps || typedReps.trim() === ''
+    if (open && quantityEmpty && repsEmpty) {
+      // Untouched: take last time's values exactly (no rounding through the display text).
+      await props.onUseLast()
+    } else if (open && ((quantityEmpty && suggestedQuantity !== null) || (showReps && typedReps.trim() === '' && suggestedReps !== null))) {
+      // Partly typed, e.g. only the weight changed with ±: the other field keeps its suggestion.
+      const nextQuantity = quantityEmpty && suggestedQuantity !== null ? suggestedQuantity : typedQuantity
+      const nextReps = showReps && typedReps.trim() === '' && suggestedReps !== null ? suggestedReps : typedReps
+      setQuantity(nextQuantity)
+      setReps(nextReps)
+      await props.onInput(nextQuantity, nextReps)
+    }
+    await props.onComplete()
+  }
+
+  useImperativeHandle(handle, () => ({ flush, complete, focusQuantity: () => quantityRef.current?.focus() }))
   useEffect(() => () => void flush(), []) // Save on unmount.
 
   // Shared by both inputs: track typing and save when the field is left.
@@ -194,12 +220,7 @@ export function useSetInputs(props: SetViewProps, handle: ForwardedRef<SetRowHan
     stepReps: (direction: 1 | -1) => stepValue('reps', direction),
     comparison: hasComparison ? comparisonText(set, measurement, previous, unit, context.trackReps, context.locale, t) : null,
     /** Writes pending keystrokes first, then toggles completion. Resolves when the toggle is done. */
-    complete: async () => {
-      await flush()
-      // An untouched set with a previous result is completed with last time's values.
-      if (usesSuggestion) await props.onUseLast()
-      await props.onComplete()
-    },
+    complete,
   }
 }
 
