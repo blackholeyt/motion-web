@@ -126,7 +126,7 @@ export function RestTimerBar({ workout, onNotifications }: { workout: Workout; o
           </button>
         </>
       )}
-      <Menu label={t('Rest timer options')} icon={<Ellipsis size={22} />} className={styles.restMenu} items={restMenu(t, workout.id, rest, onNotifications)} />
+      <Menu label={t('Rest timer options')} icon={<Ellipsis size={22} />} items={restMenu(t, workout.id, rest, onNotifications)} />
       <Announcement text={rest.announcement} />
     </div>
   )

@@ -1,5 +1,6 @@
 import { Minus, Plus } from 'lucide-react'
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import styles from './controls.module.css'
 
 export function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (value: number) => void }) {
@@ -84,11 +85,15 @@ export interface MenuItem {
 /** A small popover menu (the iOS "…" menus). Closes on outside click and Escape. */
 export function Menu({ label, icon, items, className }: { label: string; icon: ReactNode; items: MenuItem[]; className?: string }) {
   const [open, setOpen] = useState(false)
+  const [position, setPosition] = useState<CSSProperties>({ visibility: 'hidden' })
   const ref = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
     const close = (event: Event) => {
-      if (event instanceof KeyboardEvent ? event.key === 'Escape' : !ref.current?.contains(event.target as Node)) setOpen(false)
+      const target = event.target as Node
+      if (event instanceof KeyboardEvent ? event.key === 'Escape' : !ref.current?.contains(target) && !listRef.current?.contains(target)) setOpen(false)
     }
     document.addEventListener('pointerdown', close)
     document.addEventListener('keydown', close)
@@ -97,30 +102,64 @@ export function Menu({ label, icon, items, className }: { label: string; icon: R
       document.removeEventListener('keydown', close)
     }
   }, [open])
+  // The list is fixed to the viewport so rounded groups (overflow: hidden) and sheets can't clip it.
+  // It opens below its button, or above it when there's no room left at the bottom of the screen,
+  // and follows the button while the page scrolls.
+  useLayoutEffect(() => {
+    if (!open) {
+      setPosition({ visibility: 'hidden' })
+      return
+    }
+    const place = () => {
+      const button = buttonRef.current?.getBoundingClientRect()
+      const list = listRef.current
+      if (!button || !list) return
+      const height = list.scrollHeight
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight
+      const viewportWidth = document.documentElement.clientWidth
+      const margin = 8
+      const below = button.bottom + 4
+      const above = button.top - 4 - height
+      const fitsBelow = below + height <= viewportHeight - margin
+      const top = fitsBelow || above < margin ? Math.max(margin, Math.min(below, viewportHeight - margin - height)) : above
+      setPosition({ top, right: Math.max(margin, viewportWidth - button.right), maxHeight: viewportHeight - 2 * margin, overflowY: 'auto' })
+    }
+    place()
+    window.addEventListener('resize', place)
+    document.addEventListener('scroll', place, true)
+    return () => {
+      window.removeEventListener('resize', place)
+      document.removeEventListener('scroll', place, true)
+    }
+  }, [open])
   return (
     <div className={`${styles.menu} ${className ?? ''}`} ref={ref}>
-      <button type="button" aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+      <button ref={buttonRef} type="button" aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         {icon}
       </button>
-      {open && (
-        <div role="menu" className={styles.menuList}>
-          {items.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              role="menuitem"
-              disabled={item.disabled}
-              className={item.role === 'destructive' ? styles.destructive : ''}
-              onClick={() => {
-                setOpen(false)
-                item.onSelect()
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      )}
+      {open &&
+        createPortal(
+          <div role="menu" className={styles.menuList} ref={listRef} style={position}>
+            {items.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                role="menuitem"
+                disabled={item.disabled}
+                className={item.role === 'destructive' ? styles.destructive : ''}
+                onClick={() => {
+                  setOpen(false)
+                  item.onSelect()
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>,
+          // Into the open sheet (a modal <dialog> makes the rest of the page inert), otherwise the body:
+          // blurred bars (backdrop-filter) would otherwise become the list's containing block.
+          ref.current?.closest('dialog') ?? document.body,
+        )}
     </div>
   )
 }
