@@ -49,6 +49,10 @@
 }
 
 .discard {
+  min-height: var(--tap);
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
   font-size: 0.875rem;
   color: var(--destructive);
 }
