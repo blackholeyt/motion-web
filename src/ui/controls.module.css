@@ -178,10 +178,9 @@
 }
 
 .menuList {
-  position: absolute;
+  /* Fixed to the viewport (top/right set in Menu) so overflow: hidden on a group can't clip it. */
+  position: fixed;
   z-index: 30;
-  right: 0;
-  top: calc(100% + 4px);
   min-width: 220px;
   display: flex;
   flex-direction: column;

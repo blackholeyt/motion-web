@@ -447,11 +447,6 @@
   color: var(--action);
 }
 
-.restMenu div[role='menu'] {
-  top: auto;
-  bottom: calc(100% + 6px);
-}
-
 .saved,
 .unavailable {
   display: flex;
