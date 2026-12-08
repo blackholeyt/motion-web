@@ -78,10 +78,10 @@ test('ticking a set scrolls on to the next unfinished set', async ({ page }) => 
   await expect(page.getByTestId('set-Bench Press-2')).toBeInViewport({ ratio: 1 })
   await expect(page.getByTestId('restCountdown')).toContainText('Rest')
 
-  // The rest shows big on the card on screen, with −15 / +15.
-  const before = await page.getByTestId('restPanel').getByTestId('restCountdown').textContent()
-  await page.getByTestId('restPlus').click()
-  await expect(page.getByTestId('restPanel').getByTestId('restCountdown')).not.toHaveText(before ?? '')
+  // The rest shows big on the card on screen, without −15 / +15 buttons.
+  await expect(page.getByTestId('restPanel').getByTestId('restCountdown')).toBeVisible()
+  await expect(page.getByTestId('restPlus')).toHaveCount(0)
+  await expect(page.getByTestId('restMinus')).toHaveCount(0)
 
   // A set that cannot be completed (no reps) keeps the card and shows a short note instead of a dialog.
   const second = page.getByTestId('set-Bench Press-2')

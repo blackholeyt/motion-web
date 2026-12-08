@@ -646,8 +646,6 @@ export const de: Record<string, string> = {
   'Show question': 'Frage ansehen',
   'Copy question': 'Frage kopieren',
   // UI-Verbesserungen (Nov 2026)
-  '15 seconds less rest': '15 Sekunden weniger Pause',
-  '15 seconds more rest': '15 Sekunden mehr Pause',
   '{0} less': '{0} weniger',
   '{0} more': '{0} mehr',
   'One rep less': 'Eine Wiederholung weniger',

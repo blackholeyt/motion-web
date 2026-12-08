@@ -89,21 +89,6 @@ function Announcement({ text }: { text: string }) {
   )
 }
 
-/** −15 s / +15 s for a running rest. */
-function AdjustButtons({ workoutID }: { workoutID: string }) {
-  const { t } = useT()
-  return (
-    <>
-      <button type="button" className={styles.restAdjust} aria-label={t('15 seconds less rest')} onClick={() => void engine.adjustRest(workoutID, -15)} data-testid="restMinus">
-        −15
-      </button>
-      <button type="button" className={styles.restAdjust} aria-label={t('15 seconds more rest')} onClick={() => void engine.adjustRest(workoutID, 15)} data-testid="restPlus">
-        +15
-      </button>
-    </>
-  )
-}
-
 /** FloatingRestTimer.swift: a bar below the set list. Hidden while no rest is running. */
 export function RestTimerBar({ workout, onNotifications }: { workout: Workout; onNotifications: () => void }) {
   const { t } = useT()
@@ -119,12 +104,9 @@ export function RestTimerBar({ workout, onNotifications }: { workout: Workout; o
         <span>{state.exerciseName ?? t('Ready for your next set')}</span>
       </div>
       {shown.phase === 'running' && (
-        <>
-          <AdjustButtons workoutID={workout.id} />
-          <button type="button" className={styles.restStop} aria-label={t('Stop rest timer')} onClick={() => void engine.cancelRest(workout.id)}>
-            <Square size={16} fill="currentColor" /> {t('Stop')}
-          </button>
-        </>
+        <button type="button" className={styles.restStop} aria-label={t('Stop rest timer')} onClick={() => void engine.cancelRest(workout.id)}>
+          <Square size={16} fill="currentColor" /> {t('Stop')}
+        </button>
       )}
       <Menu label={t('Rest timer options')} icon={<Ellipsis size={22} />} items={restMenu(t, workout.id, rest, onNotifications)} />
       <Announcement text={rest.announcement} />
@@ -162,7 +144,6 @@ export function RestPanel({ workoutID, rest, onNotifications, className = '' }: 
       </div>
       {running && (
         <div className={styles.restPanelActions}>
-          <AdjustButtons workoutID={workoutID} />
           <button type="button" className={styles.restAdjust} aria-label={t('Skip rest')} onClick={() => void engine.skipRest(workoutID)} data-testid="restSkip">
             <SkipForward size={18} aria-hidden="true" />
           </button>
