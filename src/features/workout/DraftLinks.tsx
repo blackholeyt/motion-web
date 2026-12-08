@@ -8,7 +8,7 @@ import { useT } from '../../i18n'
 import { platform } from '../../platform'
 import { useDrafts } from '../../store/hooks'
 import { ConfirmDialog, Sheet } from '../../ui/Sheet'
-import { Group, Menu, TextButton } from '../../ui/controls'
+import { Group, TextButton } from '../../ui/controls'
 import { discardDraft } from './engine'
 import styles from './drafts.module.css'
 
@@ -64,7 +64,9 @@ function DraftList({ open, onClose, returnTo }: { open: boolean; onClose: () => 
                 <small>{new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(draft.performed_at))}</small>
                 <small className={styles.muted}>{t('{0} completed sets', [completedCounts?.[draft.id] ?? 0])}</small>
               </button>
-              <Menu label={t('Discard')} icon={<span className={styles.discard}>{t('Discard')}</span>} items={[{ label: t('Discard'), role: 'destructive', onSelect: () => setDiscarding(draft.id) }]} />
+              <button type="button" className={styles.discard} onClick={() => setDiscarding(draft.id)}>
+                {t('Discard')}
+              </button>
             </div>
           ))}
         </Group>

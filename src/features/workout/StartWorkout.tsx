@@ -23,7 +23,6 @@ export function StartWorkout() {
   const [params] = useSearchParams()
   const state = (useLocation().state ?? {}) as StartState
   const [conflict, setConflict] = useState<Workout | null>(null)
-  const [confirmDiscard, setConfirmDiscard] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const started = useRef(false)
   const blueprintID = params.get('blueprint')
@@ -59,33 +58,21 @@ export function StartWorkout() {
   return (
     <>
       <ConfirmDialog
-        open={conflict !== null && !confirmDiscard}
+        open={conflict !== null}
         title={t('Unfinished workout')}
         message={t('{0} is unfinished. Resume it, or keep it for later before starting another.', [conflict?.name ?? t('Your workout')])}
         onDismiss={() => navigate(returnTo, { replace: true })}
         actions={[
           { label: t('Resume unfinished workout'), onSelect: () => navigate(`/workout/${conflict!.id}`, { replace: true, state: { returnTo } }) },
           { label: t('Keep for later and start new'), onSelect: () => { setConflict(null); void startNew() } },
-          { label: t('Discard and start new'), role: 'destructive', onSelect: () => setConfirmDiscard(true) },
-          { label: t('Cancel'), role: 'cancel', onSelect: () => navigate(returnTo, { replace: true }) },
-        ]}
-      />
-      <ConfirmDialog
-        open={confirmDiscard}
-        title={t('Discard unfinished workout?')}
-        message={t('This permanently deletes this draft and its sets.')}
-        onDismiss={() => navigate(returnTo, { replace: true })}
-        actions={[
           {
-            label: t('Discard'),
+            label: t('Discard and start new'),
             role: 'destructive',
             onSelect: async () => {
-              if (conflict) {
-                await engine.discardDraft(conflict.id)
-                platform.notifications.cancel(`motion.rest.${conflict.id}`)
-              }
-              setConfirmDiscard(false)
+              const draft = conflict!
               setConflict(null)
+              await engine.discardDraft(draft.id)
+              platform.notifications.cancel(`motion.rest.${draft.id}`)
               await startNew()
             },
           },
