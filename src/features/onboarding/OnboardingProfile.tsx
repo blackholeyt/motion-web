@@ -75,7 +75,7 @@ export function OnboardingProfile() {
   )
   return (
     <OnboardingPage
-      category="YOUR PROFILE"
+      category="Your profile"
       title={t(titles[step]!)}
       detail={t(step === 2 && wantsGoal ? 'Add your current weight to set a goal.' : details[step]!)}
       icon={step < 2 ? UserRound : Scale}

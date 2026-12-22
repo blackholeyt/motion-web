@@ -60,14 +60,14 @@
   margin: 0 0 20px;
   padding: 12px 16px;
   border: 1px dashed var(--secondary-text);
-  border-radius: var(--radius-row);
+  border-radius: var(--radius-m);
   color: var(--text);
   line-height: 1.4;
 }
 
 .legal h3 {
   margin: 24px 0 8px;
-  font-size: 1rem;
+  font-size: var(--text-m);
 }
 
 .legal p,
@@ -99,7 +99,7 @@
   width: 100%;
   min-height: 52px;
   border: 0;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-m);
   background: #c62828;
   color: #fff;
   font-weight: 600;

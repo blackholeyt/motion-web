@@ -4,7 +4,7 @@
   margin-bottom: 16px;
   padding: 0 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-m);
   background: var(--surface);
 }
 
@@ -15,7 +15,7 @@
 }
 
 .stack small {
-  font-size: 0.8125rem;
+  font-size: var(--text-s);
   color: var(--secondary-text);
 }
 
@@ -37,7 +37,7 @@
 
 .heading {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
 }
 
 .library > .muted {
@@ -61,8 +61,8 @@
   flex-direction: column;
   gap: 12px;
   padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-l);
   background: var(--surface);
   color: inherit;
   text-align: left;
@@ -111,8 +111,8 @@
   flex-direction: column;
   gap: 6px;
   padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-row);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-m);
   background: var(--surface);
 }
 

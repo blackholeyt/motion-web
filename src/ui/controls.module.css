@@ -4,10 +4,8 @@
 
 .group h3 {
   margin: 0 0 8px 4px;
-  font-size: 0.8125rem;
+  font-size: var(--text-s);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
   color: var(--secondary-text);
 }
 
@@ -15,7 +13,7 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-m);
   overflow: hidden;
   background: var(--border);
 }
@@ -24,9 +22,15 @@
   background: var(--surface);
 }
 
+/* A note between rows belongs to the row above it. */
+.groupBody > p {
+  margin: 0;
+  padding: 4px 16px 12px;
+}
+
 .footer {
   margin: 8px 4px 0;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
 }
 
@@ -58,12 +62,17 @@
 }
 
 .labelStack small {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
 }
 
-.rowButton.action {
+.rowButton.action > svg {
+  flex: none;
   color: var(--action);
+}
+
+.rowButton:has(> svg:first-child) {
+  justify-content: flex-start;
 }
 
 .rowButton.destructive {
@@ -82,7 +91,7 @@
 }
 
 .field label {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
 }
 
@@ -91,7 +100,7 @@
   min-height: 40px;
   border: 0;
   background: transparent;
-  font-size: 1.0625rem;
+  font-size: var(--text-m);
 }
 
 .field input:focus {
@@ -109,7 +118,7 @@
 
 .stepper > div {
   display: flex;
-  border-radius: 10px;
+  border-radius: var(--radius-s);
   overflow: hidden;
   background: color-mix(in srgb, var(--text) 8%, transparent);
 }
@@ -138,7 +147,7 @@
   width: 51px;
   height: 31px;
   margin: 0;
-  border-radius: 16px;
+  border-radius: var(--radius-full);
   background: var(--border);
   transition: background 0.2s;
 }
@@ -150,7 +159,7 @@
   left: 2px;
   width: 27px;
   height: 27px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: #fff;
   transition: transform 0.2s;
 }
@@ -186,7 +195,7 @@
   flex-direction: column;
   padding: 6px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-m);
   background: var(--surface);
   box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
 }
@@ -195,7 +204,7 @@
   min-height: var(--tap);
   padding: 0 12px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-s);
   background: transparent;
   text-align: left;
 }
@@ -218,7 +227,7 @@
   width: 100%;
   min-height: 52px;
   border: 0;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-m);
   background: var(--action-fill);
   color: var(--on-action);
   font-weight: 600;
@@ -238,7 +247,7 @@
   border: 0;
   background: transparent;
   color: var(--action);
-  font-size: 1.0625rem;
+  font-size: var(--text-m);
 }
 
 .textButton.strong {

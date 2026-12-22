@@ -118,3 +118,11 @@
 | 1 | Übungsnamen auf Deutsch | Nur die Anzeige wird übersetzt (`exerciseLabel` in `src/domain/catalogue.ts`). Gespeichert bleibt der englische Katalogname, weil Import, Sync, CSV-Export und Verlaufs-Zuordnung darauf aufbauen. Selbst vergebene Namen bleiben, wie sie eingegeben wurden. |
 | 2 | Keine sichtbaren Dubletten | Wer „Bankdrücken“ eingibt, bekommt eine schon gespeicherte „Bench Press“ (`storedExerciseName`). |
 | 3 | Diagramme | Kraft- und Gewichtsverlauf zeichnen in der gemessenen Breite (`useElementWidth`) statt in festen 320 Punkten. |
+
+## UI-Überarbeitung, Phase 2 (22.12.2026)
+
+| Nr | Punkt | Umsetzung |
+|---|---|---|
+| 1 | Stil | „Ruhig und edel“, vom Nutzer gewählt. Regeln in `DESIGN.md`, Abschnitt „Designsystem der Web-App“. |
+| 2 | Schrift | Red Hat Display statt `ui-rounded`: gleiches Bild auf iPhone, Android und Desktop. Selbst gehostet, damit keine Daten an Schrift-Anbieter gehen und die App offline funktioniert. |
+| 3 | Feste Werte | 7 Schriftgrößen und 4 Radien als Variablen, mit Test abgesichert. |

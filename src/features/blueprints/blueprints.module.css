@@ -7,8 +7,8 @@
 
 .header h1 {
   margin: 0;
-  font-size: 2.125rem;
-  font-weight: 700;
+  font-size: var(--text-2xl);
+  font-weight: 600;
 }
 
 .plus {
@@ -34,7 +34,7 @@
   justify-content: space-between;
   padding: 14px 16px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-m);
   background: color-mix(in srgb, var(--action) 5%, transparent);
   font-weight: 600;
 }
@@ -46,8 +46,8 @@
 }
 
 .primarySection.current {
-  color: var(--action);
-  background: color-mix(in srgb, var(--action) 14%, transparent);
+  color: var(--text);
+  background: var(--selected);
 }
 
 .secondary {
@@ -60,10 +60,10 @@
   position: relative;
   min-height: var(--tap);
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-s);
   background: color-mix(in srgb, var(--text) 3%, transparent);
   color: var(--secondary-text);
-  font-size: 0.9375rem;
+  font-size: var(--text-s);
 }
 
 .secondary .current {
@@ -81,14 +81,14 @@
   height: 3px;
   margin-left: -10px;
   border-radius: 2px;
-  background: var(--action);
+  background: var(--text);
 }
 
 .list {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-m);
   overflow: hidden;
   background: var(--border);
 }
@@ -105,7 +105,7 @@
   text-align: left;
 }
 
-.item {
+.item > svg {
   color: var(--action);
 }
 
@@ -132,7 +132,7 @@
 }
 
 .blueprintDetail {
-  font-size: 0.9375rem;
+  font-size: var(--text-s);
   color: var(--secondary-text);
 }
 
@@ -142,20 +142,20 @@
   gap: 4px;
   padding: 4px;
   margin-bottom: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-m);
   background: var(--surface);
 }
 
 .segmented button {
   min-height: 40px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-s);
   background: transparent;
   color: var(--secondary-text);
 }
 
 .segmented .selected {
-  background: color-mix(in srgb, var(--action) 18%, transparent);
+  background: var(--selected);
   color: var(--text);
   font-weight: 600;
 }

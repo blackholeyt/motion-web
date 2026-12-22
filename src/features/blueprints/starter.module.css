@@ -1,6 +1,6 @@
 .title {
   margin: 8px 0 20px;
-  font-size: 1.75rem;
+  font-size: var(--text-xl);
 }
 
 .plan {
@@ -26,7 +26,7 @@
 }
 
 .planHead small {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
 }
 
@@ -34,12 +34,12 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--action);
 }
 
 .meta {
-  font-size: 0.875rem;
+  font-size: var(--text-s);
   color: var(--secondary-text);
 }
 
@@ -61,7 +61,7 @@
 .movement {
   display: flex;
   flex-direction: column;
-  font-size: 0.9375rem;
+  font-size: var(--text-s);
 }
 
 .movement small {

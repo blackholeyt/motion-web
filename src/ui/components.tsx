@@ -12,7 +12,6 @@ export function Masthead({ category, accent }: { category: string; accent?: stri
     <div className={styles.masthead} style={{ '--accent': accent } as CSSProperties} aria-label={category} role="img">
       <div className={styles.mastheadTop} aria-hidden="true">
         <span className={styles.mastheadBrand}>MOTION</span>
-        <span className={styles.mastheadJournal}>TRAINING JOURNAL</span>
       </div>
       <div className={styles.mastheadRule} aria-hidden="true" />
       <span className={styles.mastheadCategory} aria-hidden="true">{category}</span>

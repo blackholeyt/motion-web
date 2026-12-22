@@ -16,7 +16,7 @@
   margin: 0;
   padding: 8px 16px;
   color: #ff8a80;
-  font-size: 0.8125rem;
+  font-size: var(--text-s);
 }
 
 .screen {
@@ -38,7 +38,7 @@
 
 .bar h1 {
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: var(--text-m);
   text-align: center;
 }
 

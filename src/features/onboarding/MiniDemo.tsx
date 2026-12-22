@@ -26,7 +26,7 @@ export function MiniDemo({ onClose, onStart }: { onClose: () => void; onStart?: 
   }
   return (
     <OnboardingPage
-      category="PRACTICE"
+      category="Practice"
       title={t(titles[page]!)}
       detail={t(details[page]!)}
       icon={page === 2 ? CheckCircle2 : Dumbbell}

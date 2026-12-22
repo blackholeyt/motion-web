@@ -42,7 +42,7 @@
 }
 
 .entryHead strong {
-  font-size: 1.0625rem;
+  font-size: var(--text-m);
 }
 
 .crown {
@@ -69,25 +69,25 @@
 }
 
 .measurement {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
 }
 
 .hint {
   margin: 4px 0;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
 }
 
 .target {
   margin: 6px 0 2px;
-  font-size: 0.9375rem;
+  font-size: var(--text-s);
   font-weight: 600;
 }
 
 .noteText {
   margin: 2px 0;
-  font-size: 0.9375rem;
+  font-size: var(--text-s);
 }
 
 .startBar {
@@ -108,7 +108,7 @@
 .startBar p {
   margin: 0;
   text-align: center;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
 }
 
@@ -130,5 +130,5 @@
 
 .error {
   color: var(--destructive);
-  font-size: 0.9375rem;
+  font-size: var(--text-s);
 }

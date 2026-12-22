@@ -3,16 +3,14 @@
   flex-direction: column;
   gap: 1px;
   margin-bottom: 28px;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-m);
   overflow: hidden;
 }
 
 .group h2 {
   margin: 0 0 8px 4px;
-  font-size: 0.8125rem;
+  font-size: var(--text-s);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
   color: var(--secondary-text);
 }
 
@@ -29,10 +27,6 @@
   text-align: left;
 }
 
-button.row {
-  color: var(--action);
-}
-
 .row select {
   min-height: var(--tap);
   border: 0;
@@ -43,7 +37,7 @@ button.row {
 
 .caption {
   margin: 6px 4px 10px;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
 }
 
@@ -52,21 +46,21 @@ button.row {
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 4px;
-  border-radius: 12px;
+  border-radius: var(--radius-m);
   background: var(--surface);
 }
 
 .segmented button {
   min-height: var(--tap);
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-s);
   background: transparent;
   color: var(--secondary-text);
   font-weight: 500;
 }
 
 .segmented .selected {
-  background: color-mix(in srgb, var(--action) 18%, transparent);
+  background: var(--selected);
   color: var(--text);
 }
 
@@ -76,7 +70,7 @@ button.row {
   width: 51px;
   height: 31px;
   margin: 0;
-  border-radius: 16px;
+  border-radius: var(--radius-full);
   background: var(--border);
   transition: background 0.2s;
 }
@@ -88,7 +82,7 @@ button.row {
   left: 2px;
   width: 27px;
   height: 27px;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: #fff;
   transition: transform 0.2s;
 }
@@ -102,7 +96,7 @@ button.row {
 }
 
 .version {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
   text-align: center;
 }
@@ -122,6 +116,6 @@ button.row {
 .sliderEnds {
   display: flex;
   justify-content: space-between;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
 }

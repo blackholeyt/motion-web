@@ -9,14 +9,14 @@
   padding: 18px 20px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-row);
+  border-radius: var(--radius-m);
   box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
 }
 
 .sheet p {
   margin: 10px 0;
   color: var(--secondary-text);
-  font-size: 0.9375rem;
+  font-size: var(--text-s);
 }
 
 .sheetHeader {
@@ -28,11 +28,11 @@
 .sheetHeader h2 {
   flex: 1;
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: var(--text-m);
 }
 
 .icon {
-  border-radius: 10px;
+  border-radius: var(--radius-s);
 }
 
 .close {
@@ -52,7 +52,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 0.9375rem;
+  font-size: var(--text-s);
 }
 
 .inlineIcon {
@@ -65,7 +65,7 @@
   width: 100%;
   min-height: var(--tap);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-m);
   background: color-mix(in srgb, var(--action) 12%, transparent);
   color: var(--action);
   font-weight: 600;
@@ -86,17 +86,17 @@
   padding: 8px 8px 8px 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.875rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-s);
 }
 
 .toast button {
   min-height: 36px;
   padding: 0 14px;
   border: 0;
-  border-radius: 999px;
-  background: var(--action);
-  color: var(--on-accent);
+  border-radius: var(--radius-full);
+  background: var(--action-fill);
+  color: var(--on-action);
   font-weight: 600;
 }
 

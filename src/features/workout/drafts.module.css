@@ -12,7 +12,7 @@
   width: 100%;
   padding: 14px 16px;
   border: 1px solid color-mix(in srgb, var(--action) 40%, transparent);
-  border-radius: var(--radius-row);
+  border-radius: var(--radius-m);
   background: var(--surface);
   text-align: left;
 }
@@ -27,7 +27,7 @@
 
 .muted {
   color: var(--secondary-text);
-  font-size: 0.875rem;
+  font-size: var(--text-s);
 }
 
 .draft {
@@ -53,6 +53,6 @@
   padding: 0 8px;
   border: 0;
   background: transparent;
-  font-size: 0.875rem;
+  font-size: var(--text-s);
   color: var(--destructive);
 }
