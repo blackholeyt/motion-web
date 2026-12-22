@@ -2,14 +2,15 @@ import { Target } from 'lucide-react'
 import type { BodyWeight, WeightUnit } from '../../data/types'
 import { fromKilograms, loadLabel } from '../../domain/measurement'
 import { useT } from '../../i18n'
+import { useElementWidth } from '../../ui/useElementWidth'
 import styles from './body.module.css'
 
-const width = 320
 const height = 150
 
 /** BodyWeightChart: line and points in the display unit, optional dashed target line. */
 export function WeightChart({ entries, unit, target }: { entries: BodyWeight[]; unit: WeightUnit; target: number | null }) {
   const { t, locale } = useT()
+  const [svg, width] = useElementWidth<SVGSVGElement>(320)
   const goal = target !== null && Number.isFinite(target) && target > 0 ? target : null
   const values = entries.map((entry) => fromKilograms(unit, entry.kilograms))
   const all = goal === null ? values : [...values, fromKilograms(unit, goal)]
@@ -39,7 +40,7 @@ export function WeightChart({ entries, unit, target }: { entries: BodyWeight[]; 
           {latest && <p className={styles.caption}>{t('Distance to target · {0}', [loadLabel(unit, Math.abs(latest.kilograms - goal), locale)])}</p>}
         </>
       )}
-      <svg viewBox={`0 0 ${width} ${height}`} className={styles.svg} role="img" aria-label={t('Body weight history in {0}', [unit])}>
+      <svg ref={svg} viewBox={`0 0 ${width} ${height}`} className={styles.svg} role="img" aria-label={t('Body weight history in {0}', [unit])}>
         {goal !== null && <line x1={0} x2={width} y1={y(fromKilograms(unit, goal))} y2={y(fromKilograms(unit, goal))} className={styles.targetLine} />}
         {points.length > 1 && <polyline points={points.map(([px, py]) => `${px},${py}`).join(' ')} className={styles.line} />}
         {points.map(([px, py], index) => (

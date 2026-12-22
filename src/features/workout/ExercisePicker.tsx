@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { db } from '../../data/db'
 import { live } from '../../data/repo'
 import type { Exercise } from '../../data/types'
-import { sameName } from '../../domain/catalogue'
+import { exerciseLabel, sameName, storedExerciseName } from '../../domain/catalogue'
 import { useT } from '../../i18n'
 import { useLibrary } from '../../store/hooks'
 import { ConfirmDialog, Sheet } from '../../ui/Sheet'
@@ -47,7 +47,7 @@ export function ExercisePicker({ workoutID, replacing, context, onClose }: { wor
       </Group>
       <Group title={t('Custom exercise · history only')} footer={t('Saved for reuse and in workout history. Excluded from exercise statistics, personal records and improvement XP. Workout completion XP still applies.')}>
         <TextRow label={t('Custom exercise name')} value={name} onChange={setName} />
-        <RowButton onClick={() => add({ customName: name })} disabled={!name.trim()} testID="addCustomExercise">
+        <RowButton onClick={() => add({ customName: storedExerciseName(t, name, library) })} disabled={!name.trim()} testID="addCustomExercise">
           {t('Add Custom Exercise')}
         </RowButton>
       </Group>
@@ -55,7 +55,7 @@ export function ExercisePicker({ workoutID, replacing, context, onClose }: { wor
         <Group title={t('Saved custom exercises · history only')}>
           {savedNames!.map((saved) => (
             <RowButton key={saved} tone="plain" onClick={() => add({ customName: saved })}>
-              {saved}
+              {exerciseLabel(t, saved)}
             </RowButton>
           ))}
         </Group>

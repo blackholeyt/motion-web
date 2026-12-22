@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import type { SupersetGroup, Workout } from '../../data/types'
 import { formatNumber, loadInput, parseLoad, quantityLabel, supportsWeightComparisons } from '../../domain/measurement'
 import { parseDuration } from '../../domain/sets'
+import { exerciseLabel } from '../../domain/catalogue'
 import { useT } from '../../i18n'
 import { deleteWorkout, saveHistoryEdit } from '../../store/history'
 import { useProfile } from '../../store/profile'
@@ -72,7 +73,7 @@ export function HistoryEditor({ workout, onClose }: { workout: Workout; onClose:
       : parsedWeight(set) !== null && ((set.measurement === 'Load & reps' && set.reps.trim() === '') || (parsedReps(set) ?? 0) > 0)
   const canSave = name.trim() !== '' && sets.every(valid) && !Number.isNaN(Date.parse(date)) && new Date(date) <= new Date()
   const incomplete = session.all
-    .map(({ exercise, rows }) => ({ name: exercise.exercise_name, count: rows.filter(({ set }) => !set.is_completed).length }))
+    .map(({ exercise, rows }) => ({ name: exerciseLabel(t, exercise.exercise_name), count: rows.filter(({ set }) => !set.is_completed).length }))
     .filter(({ count }) => count > 0)
   const change = (id: string, values: Partial<SetDraft>) => setSets(sets.map((set) => (set.id === id ? { ...set, ...values } : set)))
 
@@ -128,7 +129,7 @@ export function HistoryEditor({ workout, onClose }: { workout: Workout; onClose:
         {session.all.map(({ exercise }) => (
           <SelectRow<SupersetGroup | ''>
             key={exercise.id}
-            label={t('{0} · superset', [exercise.exercise_name])}
+            label={t('{0} · superset', [exerciseLabel(t, exercise.exercise_name)])}
             value={groups[exercise.id] ?? ''}
             options={supersetOptions(t)}
             onChange={(value) => setGroups({ ...groups, [exercise.id]: value === '' ? null : value })}

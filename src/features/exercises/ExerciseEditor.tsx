@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import type { CatalogueMeasurement, Exercise } from '../../data/types'
-import { equipmentOptions, muscleLabel, muscleOptions, supportsLogging } from '../../domain/catalogue'
+import { equipmentOptions, exerciseLabel, muscleLabel, muscleOptions, supportsLogging } from '../../domain/catalogue'
 import { measurements } from '../../domain/measurement'
 import { useT } from '../../i18n'
 import { deleteExercise, historyCandidates, saveExercise, type ExerciseMetadata } from '../../store/library'
@@ -12,7 +12,7 @@ import styles from './exercises.module.css'
 /** ExerciseEditor.swift: name, metadata, "Track progress" and optional history linking. */
 export function ExerciseEditor({ exercise, onClose }: { exercise: Exercise; onClose: () => void }) {
   const { t, locale } = useT()
-  const [name, setName] = useState(exercise.name)
+  const [name, setName] = useState(() => exerciseLabel(t, exercise.name))
   const [metadata, setMetadata] = useState<ExerciseMetadata>({
     equipment: exercise.equipment,
     muscle: exercise.muscle,
@@ -27,7 +27,7 @@ export function ExerciseEditor({ exercise, onClose }: { exercise: Exercise; onCl
   const change = (value: Partial<ExerciseMetadata>) => setMetadata((current) => ({ ...current, ...value }))
   const save = async () => {
     try {
-      await saveExercise(exercise, name, metadata, [...selected])
+      await saveExercise(exercise, name === exerciseLabel(t, exercise.name) ? exercise.name : name, metadata, [...selected])
       onClose()
     } catch (failure) {
       setError((failure as Error).message)
@@ -81,7 +81,7 @@ export function ExerciseEditor({ exercise, onClose }: { exercise: Exercise; onCl
                 }}
               />
               <span className={styles.stack}>
-                <span>{snapshot.exercise_name}</span>
+                <span>{exerciseLabel(t, snapshot.exercise_name)}</span>
                 <small>
                   {t(workout.name)} · {date(workout.performed_at)}
                 </small>

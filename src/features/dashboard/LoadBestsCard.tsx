@@ -1,6 +1,7 @@
 import { ChevronRight, Crown } from 'lucide-react'
 import { Fragment } from 'react'
 import type { Exercise, WeightUnit } from '../../data/types'
+import { byExerciseLabel, exerciseLabel } from '../../domain/catalogue'
 import { loadLabel } from '../../domain/measurement'
 import type { LoadBest } from '../../domain/statistics'
 import { useT } from '../../i18n'
@@ -20,9 +21,10 @@ export function LoadBestsCard({ bests, library, unit, onEdit }: { bests: LoadBes
       </section>
     )
   }
+  const sorted = [...bests].sort(byExerciseLabel(t))
   return (
     <section className={styles.card}>
-      {bests.map((best, index) => {
+      {sorted.map((best, index) => {
         const exercise = library.find((candidate) => candidate.id === best.id)
         const goal = exercise?.goal_weight_kg
         return (
@@ -34,7 +36,7 @@ export function LoadBestsCard({ bests, library, unit, onEdit }: { bests: LoadBes
                   <Crown size={18} />
                 </span>
                 <span className={styles.recordName}>
-                  <strong>{best.name}</strong>
+                  <strong>{exerciseLabel(t, best.name)}</strong>
                   <small>{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(best.date))}</small>
                 </span>
                 <strong className={styles.recordWeight}>{load(best.weight)}</strong>

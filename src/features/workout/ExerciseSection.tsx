@@ -4,6 +4,7 @@ import type { SupersetGroup } from '../../data/types'
 import { targetLabel } from '../../domain/guidance'
 import { needsReps, quantityLabel, supportsWeightComparisons } from '../../domain/measurement'
 import type { ExerciseRows } from '../../domain/sets'
+import { exerciseLabel } from '../../domain/catalogue'
 import { useT } from '../../i18n'
 import { ConfirmDialog } from '../../ui/Sheet'
 import { Menu, SelectRow } from '../../ui/controls'
@@ -56,7 +57,7 @@ export function ExerciseSection({ group, session, history, context, isFirst, isL
   return (
     <section className={styles.exercise} aria-labelledby={`exercise-${exercise.id}`}>
       <h2 id={`exercise-${exercise.id}`} className={styles.exerciseTitle}>
-        {exercise.exercise_name}
+        {exerciseLabel(t, exercise.exercise_name)}
       </h2>
       {rows.length === 0 && <p className={styles.muted}>{t('No sets. Add a set to continue.')}</p>}
       <div className={`${styles.columns} ${showReps ? '' : styles.withoutReps}`} aria-hidden="true">
@@ -103,7 +104,7 @@ export function ExerciseSection({ group, session, history, context, isFirst, isL
           {exercise.superset_group && (
             <>
               <p className={styles.muted}>{t('Group {0}: alternate working sets in exercise order. Rest after each round; warm-ups are separate.', [exercise.superset_group])}</p>
-              {nextInGroup && <p>{t('Next: {0} · set {1}', [nextInGroup.exercise.exercise_name, nextInGroup.set.set_index])}</p>}
+              {nextInGroup && <p>{t('Next: {0} · set {1}', [exerciseLabel(t, nextInGroup.exercise.exercise_name), nextInGroup.set.set_index])}</p>}
             </>
           )}
           {!supportsWeightComparisons(exercise.measurement) && (
@@ -144,7 +145,7 @@ export function ExerciseSection({ group, session, history, context, isFirst, isL
       )}
       <ConfirmDialog
         open={confirmRemove}
-        title={t('Remove {0}?', [exercise.exercise_name])}
+        title={t('Remove {0}?', [exerciseLabel(t, exercise.exercise_name)])}
         message={t('Its sets will not count. Undo edit restores the exercise, results and position.')}
         onDismiss={() => setConfirmRemove(false)}
         actions={[
@@ -154,7 +155,7 @@ export function ExerciseSection({ group, session, history, context, isFirst, isL
       />
       <ConfirmDialog
         open={confirmReplace}
-        title={t('Replace {0}?', [exercise.exercise_name])}
+        title={t('Replace {0}?', [exerciseLabel(t, exercise.exercise_name)])}
         message={t('Completed sets keep their original movement. Unfinished sets are skipped after you choose a replacement.')}
         onDismiss={() => setConfirmReplace(false)}
         actions={[

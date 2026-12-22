@@ -1,8 +1,9 @@
 import { Link2 } from 'lucide-react'
 import { useState } from 'react'
 import type { Exercise } from '../../data/types'
+import { storedExerciseName } from '../../domain/catalogue'
 import { useT } from '../../i18n'
-import { createLibraryExercise } from '../../store/library'
+import { createLibraryExercise, libraryExercises } from '../../store/library'
 import { ConfirmDialog, Sheet } from '../../ui/Sheet'
 import { Group, TextButton, TextRow } from '../../ui/controls'
 import { ExerciseBrowser } from './ExerciseBrowser'
@@ -23,7 +24,7 @@ export function ExerciseLibrary({ creating, onCreated }: { creating: boolean; on
   }
   const create = async () => {
     try {
-      await createLibraryExercise(name)
+      await createLibraryExercise(storedExerciseName(t, name, await libraryExercises()))
       close()
     } catch (failure) {
       close()

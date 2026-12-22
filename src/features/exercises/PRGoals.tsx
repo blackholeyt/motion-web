@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Target } from 'lucide-react'
 import { useState } from 'react'
 import type { Exercise } from '../../data/types'
+import { byExerciseLabel, exerciseLabel } from '../../domain/catalogue'
 import { loadLabel } from '../../domain/measurement'
 import { topWeights } from '../../domain/progress'
 import { useT } from '../../i18n'
@@ -17,7 +18,7 @@ import styles from './exercises.module.css'
 export function PRGoals() {
   const { t, locale } = useT()
   const unit = useProfile()?.load_unit ?? 'kg'
-  const weighted = (useLibrary() ?? []).filter((exercise) => exercise.measurement === 'Load & reps')
+  const weighted = (useLibrary() ?? []).filter((exercise) => exercise.measurement === 'Load & reps').sort(byExerciseLabel(t))
   const history = useLiveQuery(completedHistory, []) ?? []
   const [editing, setEditing] = useState<Exercise | null>(null)
   const load = (kg: number) => loadLabel(unit, kg, locale)
@@ -34,12 +35,12 @@ export function PRGoals() {
         return (
           <button key={exercise.id} type="button" className={styles.goal} onClick={() => setEditing(exercise)} data-testid={`goal-${exercise.name}`}>
             <span className={styles.goalTop}>
-              <strong>{exercise.name}</strong>
+              <strong>{exerciseLabel(t, exercise.name)}</strong>
               <Target size={18} aria-hidden="true" />
             </span>
             {goal != null ? (
               <>
-                <GoalBar weight={best} goal={goal} label={t('{0} goal progress', [exercise.name])} />
+                <GoalBar weight={best} goal={goal} label={t('{0} goal progress', [exerciseLabel(t, exercise.name)])} />
                 <small>
                   {load(best)} / {load(goal)} · {t(best >= goal ? 'Goal reached' : 'Keep building')}
                 </small>
