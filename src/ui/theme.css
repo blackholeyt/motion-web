@@ -90,6 +90,8 @@
   --text-xl: 1.625rem;
   --text-2xl: 2.125rem;
   --text-3xl: 2.75rem;
+  /* Only for the one number that matters: load, repetitions, rest. */
+  --text-4xl: 3.5rem;
 
   /* Cards and sheets, rows and buttons, small controls, pills. m minus 4px padding is s, so nested corners stay parallel. */
   --radius-l: 22px;

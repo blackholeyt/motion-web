@@ -477,7 +477,7 @@
 .focusScreen {
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: calc(100dvh - var(--banner-space, 0px));
   min-height: 0;
   padding-bottom: 0;
   overflow: hidden;
@@ -617,7 +617,7 @@
 .focusCard {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   width: 100%;
   max-width: 560px;
   /* auto margins center the card and let a too-tall card overflow downwards only. */
@@ -647,9 +647,23 @@
   overflow-wrap: anywhere;
 }
 
+.focusHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.focusHead > div:first-child {
+  min-width: 0;
+}
+
 .focusProgress {
-  margin: 4px 0 0;
-  font-size: var(--text-s);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: var(--text-m);
   color: var(--secondary-text);
   font-variant-numeric: tabular-nums;
 }
@@ -678,6 +692,15 @@
   gap: 12px;
 }
 
+/* Loads are longer than repetitions ("102.5" against "12"). */
+.focusField:first-child:not(:only-child) {
+  flex: 3;
+}
+
+.focusField + .focusField {
+  flex: 2;
+}
+
 .focusField {
   display: flex;
   flex: 1;
@@ -691,24 +714,35 @@
 .focusInput {
   width: 100%;
   min-width: 0;
-  min-height: 72px;
-  padding: 0 8px;
-  border: 1px solid var(--border);
+  min-height: 96px;
+  padding: 0 4px;
+  border: 2px solid transparent;
   border-radius: var(--radius-m);
   background: var(--background);
   box-sizing: border-box;
   font-family: var(--font-display);
   /* Above 16px, so iOS does not zoom into the field. */
-  font-size: var(--text-3xl);
+  font-size: var(--text-4xl);
   font-weight: 600;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+  color: var(--text);
   text-align: center;
+}
+
+.focusInputLong {
+  font-size: var(--text-xl);
+}
+
+/* Last time's values are real suggestions that completing takes over, so they must be easy to read. */
+.focusInput::placeholder {
+  color: var(--secondary-text);
+  opacity: 1;
 }
 
 .focusInput:focus {
   outline: none;
-  border: 2px solid var(--action);
-  padding: 0 7px;
+  border-color: var(--action);
 }
 
 .focusInput:disabled {
@@ -771,8 +805,11 @@
   }
 
   .focusInput {
-    min-height: 60px;
-    font-size: var(--text-2xl);
+    min-height: 72px;
+  }
+
+  .focusInput:not(.focusInputLong) {
+    font-size: var(--text-3xl);
   }
 
   .focusCheck {
@@ -784,6 +821,7 @@
 .stepper {
   display: flex;
   gap: 6px;
+  margin-top: 4px;
 }
 
 .stepper button {
@@ -807,7 +845,165 @@
   background: color-mix(in srgb, var(--action) 16%, transparent);
 }
 
-/* The rest on the focus card: ring, big time, −15 / +15 / skip. */
+/* The rest in place of the set cards: the time, the next set, one way out. */
+.restStage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 16px calc(var(--safe-right) + 16px) 12px calc(var(--safe-left) + 16px);
+  overflow-y: auto;
+  background: var(--background);
+  box-sizing: border-box;
+  animation: restIn 0.2s ease-out;
+  /* The dial takes the height that is left, whatever the phone. */
+  container-type: size;
+}
+
+.restStage:focus {
+  outline: none;
+}
+
+@keyframes restIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.restStageMenu {
+  position: absolute;
+  top: 4px;
+  right: max(calc(var(--safe-right) + 8px), calc(50% - 280px));
+}
+
+.restDial {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(144px, min(68cqw, calc(100cqh - 255px)), 300px);
+  aspect-ratio: 1;
+  margin: auto 0;
+}
+
+.restDialRing {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.restDialRing circle {
+  stroke-width: 1.6;
+}
+
+.restDialText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.restDialText small {
+  font-size: var(--text-m);
+  color: var(--secondary-text);
+}
+
+.restDialText strong {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.restNext {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  padding: 16px 18px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.restNext > svg {
+  flex: none;
+  color: var(--secondary-text);
+}
+
+.restNext > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: var(--secondary-text);
+}
+
+.restNext small {
+  font-size: var(--text-s);
+}
+
+.restNext strong {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.restDetail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+
+.restPlan {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.restSkip {
+  flex: none;
+  width: 100%;
+  max-width: 560px;
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: var(--selected);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Short screens: a smaller time keeps clear of the ring. */
+@container (max-height: 430px) {
+  .restDialText strong {
+    font-size: var(--text-3xl);
+  }
+
+  .restDialText small {
+    font-size: var(--text-s);
+  }
+
+  .restNext {
+    padding: 12px 16px;
+  }
+}
+
+/* The rest as a slim row, while a set is open during it. */
 .restPanel {
   display: flex;
   align-items: center;
@@ -859,9 +1055,17 @@
   min-width: 0;
 }
 
-.restPanelText span {
+.restExpand {
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.restPanelText .restExpand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
 }
 
@@ -912,6 +1116,10 @@
 @media (prefers-reduced-motion: reduce) {
   .restRingValue {
     transition: none;
+  }
+
+  .restStage {
+    animation: none;
   }
 }
 

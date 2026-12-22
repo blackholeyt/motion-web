@@ -1,6 +1,6 @@
 import type { SetLog, WorkoutExercise } from '../data/types'
 import { formatNumber, needsReps, parseNumber } from './measurement'
-import { orderedRows, parseWeightText, setBadge, startsRest, type ExerciseRows } from './sets'
+import { orderedRows, parseWeightText, plannedText, setBadge, startsRest, type ExerciseRows } from './sets'
 
 const base = { user_id: null, created_at: '', updated_at: '', deleted_at: null }
 const exercise = (id: string, group: 'A' | null = null): WorkoutExercise => ({
@@ -84,5 +84,23 @@ describe('set badges', () => {
     expect(badge(2, 0)).toEqual({ kind: 'superset', text: 'A2', number: 1 })
     expect(badge(1, 1)).toEqual({ kind: 'working', text: '1', number: 1 })
     expect(badge(1, 2)).toEqual({ kind: 'working', text: '2', number: 2 })
+  })
+})
+
+describe('plannedText', () => {
+  const t = (text: string, values: (string | number)[] = []) => text.replace(/\{(\d)\}/g, (_, index) => String(values[Number(index)]))
+  const last = { weight: 60, reps: 8, date: '2026-12-01', measurement: 'Load & reps' as const, durationSeconds: null }
+  const plan = (extra: Partial<SetLog>, measurement: WorkoutExercise['measurement'], previous: typeof last | undefined) => plannedText(set('s', 'e', 1, extra), measurement, previous, 'kg', true, 'en', t)
+
+  it('fills empty fields with last time’s values and keeps typed ones', () => {
+    expect(plan({}, 'Load & reps', last)).toBe('60 kg × 8 reps')
+    expect(plan({ draft_weight_text: '62.5' }, 'Load & reps', last)).toBe('62.5 kg × 8 reps')
+  })
+
+  it('leaves out what is unknown, and a load of zero for bodyweight', () => {
+    expect(plan({}, 'Load & reps', undefined)).toBeNull()
+    expect(plan({ draft_weight_text: '40' }, 'Load & reps', undefined)).toBe('40 kg')
+    expect(plan({}, 'Bodyweight reps', { ...last, weight: 0 })).toBe('8 reps')
+    expect(plan({ draft_duration_text: '45' }, 'Duration', undefined)).toBe('45 seconds')
   })
 })

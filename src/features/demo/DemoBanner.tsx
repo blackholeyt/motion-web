@@ -13,6 +13,8 @@ export function DemoBanner() {
   // Full-screen views (celebrations, introduction) leave room for the banner.
   useEffect(() => {
     document.documentElement.style.setProperty('--banner-height', sandbox ? '61px' : '0px')
+    // Views as tall as the screen subtract all of it, the status bar included.
+    document.documentElement.style.setProperty('--banner-space', sandbox ? 'calc(61px + var(--safe-top))' : '0px')
     if (sandbox) window.scrollTo(0, 0)
   }, [sandbox])
   if (!sandbox) return null

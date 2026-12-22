@@ -42,7 +42,9 @@ test('catalogue exercises, dates and finished sets read German', async ({ page }
   await card.getByTestId('complete-1').click()
   await expect(card.getByTestId('complete-1')).toHaveText('Satz erledigt')
   // The rest timer appears at the same moment and must not hold the view back.
-  await expect(page.getByTestId('restPanel')).toBeVisible()
+  await expect(page.getByTestId('restStage')).toBeVisible()
+  // The demo banner takes room above the workout; nothing may be pushed off the screen below.
+  await expect(page.getByTestId('restSkip')).toBeInViewport({ ratio: 1 })
   await expect(page.locator('[data-testid="focusSlide"][data-active="true"]')).toHaveAttribute('data-index', '1')
 })
 
