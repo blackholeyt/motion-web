@@ -3,6 +3,7 @@ import { NotebookText } from 'lucide-react'
 import type { Workout } from '../../data/types'
 import { cardioSummary } from '../../domain/cardio'
 import { formatNumber, loadLabel } from '../../domain/measurement'
+import { exerciseLabel } from '../../domain/catalogue'
 import { useT } from '../../i18n'
 import { useProfile } from '../../store/profile'
 import { Sheet } from '../../ui/Sheet'
@@ -46,7 +47,7 @@ export function WorkoutDetailSheet({ workout, onClose, onEdit }: { workout: Work
           if (done.length === 0) return null
           return (
             <section key={exercise.id} className={styles.detailExercise}>
-              <h3>{exercise.exercise_name}</h3>
+              <h3>{exerciseLabel(t, exercise.exercise_name)}</h3>
               <ol>
                 {done.map(({ set }, index) => {
                   const amount =

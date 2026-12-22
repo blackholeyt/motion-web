@@ -5,6 +5,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useT } from '../../i18n'
 import { platform } from '../../platform'
 import type { FinishReward } from '../../store/progress'
+import { exerciseLabel } from '../../domain/catalogue'
 import type { RecordAchievement } from '../../domain/progress'
 import { Celebration, strengthStats } from '../progress/Celebration'
 import { RecordNotice } from '../progress/RecordNotice'
@@ -42,7 +43,7 @@ export function WorkoutScreen() {
   const [toast, setToast] = useState<ToastMessage | null>(null)
   const toastID = useRef(0)
   const showToast = (message: Omit<ToastMessage, 'id'>) => setToast({ ...message, id: ++toastID.current })
-  const setError = (error: { message: string; values?: string[] }) => showToast({ text: t(error.message, error.values), tone: 'error' })
+  const setError = (error: { message: string; values?: string[] }) => showToast({ text: t(error.message, error.values?.map((value) => exerciseLabel(t, value))), tone: 'error' })
   const [workoutOptions, setWorkoutOptions] = useState(false)
   const [picker, setPicker] = useState<{ replacing: string | null } | null>(null)
   const [confirmFinish, setConfirmFinish] = useState(false)
@@ -213,7 +214,7 @@ export function WorkoutScreen() {
               {counts.completed} / {session.rows.length}
             </span>
           </div>
-          {next && <p className={styles.next}>{t('Next: {0} · set {1}', [next.exercise.exercise_name, next.set.set_index])}</p>}
+          {next && <p className={styles.next}>{t('Next: {0} · set {1}', [exerciseLabel(t, next.exercise.exercise_name), next.set.set_index])}</p>}
         </div>
         <div className={styles.card}>
           <button type="button" className={styles.disclosure} aria-expanded={workoutOptions} onClick={() => setWorkoutOptions(!workoutOptions)}>

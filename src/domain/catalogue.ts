@@ -44,3 +44,22 @@ export function matches(item: Searchable, filter: ExerciseFilter): boolean {
 export const supportsLogging = (exercise: Pick<Exercise, 'measurement'>) => exercise.measurement !== 'Distance & duration'
 
 export const sameName = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: 'accent' }) === 0
+
+const catalogueNames = new Set(catalogue.map((movement) => movement.name))
+
+/**
+ * Exercises are stored under their catalogue name (English), which import, sync and history links
+ * rely on. Only the display is translated; names the user made up are shown as typed.
+ */
+export const exerciseLabel = (t: (text: string) => string, name: string) => (catalogueNames.has(name) ? t(name) : name)
+
+/** Alphabetical by the name on screen. */
+export const byExerciseLabel = (t: (text: string) => string) => (a: { name: string }, b: { name: string }) =>
+  exerciseLabel(t, a.name).localeCompare(exerciseLabel(t, b.name))
+
+/** The stored name behind what the user typed: "Bankdrücken" finds a saved "Bench Press", so no visible duplicate appears. */
+export function storedExerciseName(t: (text: string) => string, typed: string, library: Pick<Exercise, 'name'>[]): string {
+  const name = typed.trim()
+  const match = library.find((exercise) => sameName(exercise.name, name)) ?? library.find((exercise) => sameName(exerciseLabel(t, exercise.name), name))
+  return match?.name ?? name
+}

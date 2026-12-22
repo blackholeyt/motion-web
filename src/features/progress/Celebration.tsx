@@ -1,6 +1,7 @@
 import { CalendarCheck, CheckCircle2, TrendingUp, Trophy } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import type { WeightUnit } from '../../data/types'
+import { exerciseLabel } from '../../domain/catalogue'
 import { fromKilograms, loadLabel } from '../../domain/measurement'
 import { progressFor, rewardDuration, rewardFrame, type SessionStats, type WorkoutRecap, type XPAward } from '../../domain/progress'
 import type { TrainingWeek } from '../../domain/statistics'
@@ -251,11 +252,11 @@ function HighlightRow({ highlight, unit }: { highlight: Highlight; unit: WeightU
       <div className={styles.gain}>
         <span>
           <small className={record ? styles.eyebrowAchievement : styles.eyebrowAction}>{t(kind)}</small>
-          <strong>{highlight.name}</strong>
+          <strong>{exerciseLabel(t, highlight.name)}</strong>
         </span>
         <strong className={record ? styles.recordValue : styles.gainValue}>{reps ? t('{0} reps', [highlight.value]) : load(highlight.value)}</strong>
       </div>
-      {goal && <GoalBar weight={advanced ? highlight.value : highlight.previous} goal={goal} label={t('{0} goal progress', [highlight.name])} />}
+      {goal && <GoalBar weight={advanced ? highlight.value : highlight.previous} goal={goal} label={t('{0} goal progress', [exerciseLabel(t, highlight.name)])} />}
       <p className={styles.caption}>
         {reps
           ? t('Up from {0} total working reps', [highlight.previous])

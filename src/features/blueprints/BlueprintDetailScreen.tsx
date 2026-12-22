@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUp, ChevronLeft, Crown, Ellipsis, List, Play, Plus, Plu
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import type { Exercise, SupersetGroup } from '../../data/types'
-import { sameName } from '../../domain/catalogue'
+import { byExerciseLabel, exerciseLabel, storedExerciseName } from '../../domain/catalogue'
 import { targetLabel } from '../../domain/guidance'
 import { useT } from '../../i18n'
 import { addEntry, deleteBlueprint, DuplicateEntryError, moveEntry, removeEntry, renameBlueprint, updateEntry, type BlueprintEntry } from '../../store/blueprints'
@@ -71,7 +71,7 @@ export function BlueprintDetailScreen() {
       </Group>
       <Group
         title={t('Exercises')}
-        footer={t('Targets, measurement, notes and rest overrides belong to this routine. Manage shared exercise PR tracking in the exercise library. Tap Edit to drag exercises into order, or swipe left to remove one.')}
+        footer={t('Targets, measurement, notes and rest overrides belong to this routine. Manage shared exercise PR tracking in the exercise library. Use the arrows to change the order and the bin to remove an exercise.')}
       >
         {entries.length === 0 && <p className={styles.empty}>{t('Add an exercise to get started.')}</p>}
         {entries.map((item, index) => (
@@ -107,7 +107,7 @@ export function BlueprintDetailScreen() {
       </Sheet>
       <Sheet open={choosing} onClose={() => setChoosing(false)} title={t('Choose Existing Exercise')} trailing={<TextButton onClick={() => setChoosing(false)}>{t('Close')}</TextButton>}>
         <Group>
-          {available.map((exercise) => (
+          {[...available].sort(byExerciseLabel(t)).map((exercise) => (
             <RowButton
               key={exercise.id}
               tone="plain"
@@ -116,7 +116,7 @@ export function BlueprintDetailScreen() {
                 setChoosing(false)
               }}
             >
-              {exercise.name}
+              {exerciseLabel(t, exercise.name)}
             </RowButton>
           ))}
         </Group>
@@ -125,7 +125,7 @@ export function BlueprintDetailScreen() {
         <ExerciseNameSheet
           onClose={() => setCreating(false)}
           onSave={async (exerciseName, sets) => {
-            const existing = library.find((exercise) => sameName(exercise.name, exerciseName))
+            const existing = library.find((exercise) => exercise.name === storedExerciseName(t, exerciseName, library))
             await add(existing ?? (await createExercise(exerciseName)), sets)
           }}
         />
@@ -162,7 +162,7 @@ function EntryRow({ item, index, entries }: { item: BlueprintEntry; index: numbe
   return (
     <div className={styles.entry}>
       <div className={styles.entryHead}>
-        <strong>{exercise?.name}</strong>
+        <strong>{exercise && exerciseLabel(t, exercise.name)}</strong>
         {exercise?.is_pr_tracked && <Crown size={18} className={styles.crown} aria-label={t('PR tracking enabled in exercise library')} />}
         <span className={styles.entryTools}>
           <button type="button" aria-label={t('Move up')} disabled={index === 0} onClick={() => moveEntry(entries, index, -1)}>

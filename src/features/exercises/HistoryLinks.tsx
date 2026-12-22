@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link2, Link2Off } from 'lucide-react'
+import { exerciseLabel } from '../../domain/catalogue'
 import { useT } from '../../i18n'
 import { useLibrary } from '../../store/hooks'
 import { linkSnapshot, linkableSnapshots } from '../../store/library'
@@ -17,7 +18,7 @@ export function HistoryLinks({ open, onClose }: { open: boolean; onClose: () => 
   const label = (exerciseID: string | null) => {
     if (exerciseID === null) return t('Unlinked · choose exercise')
     const exercise = library.find((candidate) => candidate.id === exerciseID)
-    return exercise ? t('Linked: {0}', [exercise.name]) : t('Deleted exercise · change link')
+    return exercise ? t('Linked: {0}', [exerciseLabel(t, exercise.name)]) : t('Deleted exercise · change link')
   }
   return (
     <Sheet open={open} onClose={onClose} title={t('History links')} trailing={<TextButton strong onClick={onClose}>{t('Done')}</TextButton>}>
@@ -25,7 +26,7 @@ export function HistoryLinks({ open, onClose }: { open: boolean; onClose: () => 
       <ul className={styles.links}>
         {entries.map(({ snapshot, workout }) => (
           <li key={snapshot.id} className={styles.link}>
-            <strong>{snapshot.exercise_name}</strong>
+            <strong>{exerciseLabel(t, snapshot.exercise_name)}</strong>
             <small>
               {t(workout.name)} · {new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(workout.performed_at))}
             </small>
@@ -37,7 +38,7 @@ export function HistoryLinks({ open, onClose }: { open: boolean; onClose: () => 
                 {snapshot.exercise_id && !library.some((exercise) => exercise.id === snapshot.exercise_id) && <option value={snapshot.exercise_id}>{label(snapshot.exercise_id)}</option>}
                 {library.map((exercise) => (
                   <option key={exercise.id} value={exercise.id}>
-                    {exercise.name} · {exercise.id.slice(0, 8)}
+                    {exerciseLabel(t, exercise.name)} · {exercise.id.slice(0, 8)}
                   </option>
                 ))}
               </select>

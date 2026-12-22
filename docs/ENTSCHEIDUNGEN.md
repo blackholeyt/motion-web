@@ -110,3 +110,11 @@
 | 3 | Schutz gegen Raten | 10 Fehlversuche je Konto in 15 Minuten, 100 insgesamt pro Stunde. Ein langer Code (z. B. zwei Wörter und eine Zahl) macht Raten praktisch aussichtslos. |
 | 4 | Bestehende Konten | Werden in der Migration freigeschaltet. Ein Gerät, das vorher schon angemeldet war, prüft beim Start die Freischaltung und hält den Sync an, falls sie fehlt. |
 | 5 | Pro Konto, nicht pro Anmeldung | Der Code wird einmal je Konto abgefragt, danach nie wieder, auch nicht auf neuen Geräten. |
+
+## UI-Überarbeitung, Phase 1 (22.12.2026)
+
+| Nr | Punkt | Umsetzung |
+|---|---|---|
+| 1 | Übungsnamen auf Deutsch | Nur die Anzeige wird übersetzt (`exerciseLabel` in `src/domain/catalogue.ts`). Gespeichert bleibt der englische Katalogname, weil Import, Sync, CSV-Export und Verlaufs-Zuordnung darauf aufbauen. Selbst vergebene Namen bleiben, wie sie eingegeben wurden. |
+| 2 | Keine sichtbaren Dubletten | Wer „Bankdrücken“ eingibt, bekommt eine schon gespeicherte „Bench Press“ (`storedExerciseName`). |
+| 3 | Diagramme | Kraft- und Gewichtsverlauf zeichnen in der gemessenen Breite (`useElementWidth`) statt in festen 320 Punkten. |

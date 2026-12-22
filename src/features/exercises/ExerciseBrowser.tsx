@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Exercise } from '../../data/types'
-import { catalogue, emptyFilter, equipmentOptions, matches, muscleLabel, muscleOptions, supportsLogging, type CatalogueMovement, type ExerciseFilter } from '../../domain/catalogue'
+import { byExerciseLabel, catalogue, emptyFilter, equipmentOptions, exerciseLabel, matches, muscleLabel, muscleOptions, supportsLogging, type CatalogueMovement, type ExerciseFilter } from '../../domain/catalogue'
 import { measurements } from '../../domain/measurement'
 import { useT } from '../../i18n'
 import { addCatalogueMovement, adoptMovement } from '../../store/library'
@@ -12,11 +12,14 @@ import styles from './exercises.module.css'
 /** ExerciseBrowser.swift: your exercises plus the 36-movement starter catalogue, with search and filters. */
 export function ExerciseBrowser({ requiresLogging = false, onSelect }: { requiresLogging?: boolean; onSelect: (exercise: Exercise) => void }) {
   const { t } = useT()
-  const library = useLibrary() ?? []
+  const library = [...(useLibrary() ?? [])].sort(byExerciseLabel(t))
   const [filter, setFilter] = useState<ExerciseFilter>(emptyFilter)
   const [pending, setPending] = useState<CatalogueMovement | null>(null)
   const [error, setError] = useState<string | null>(null)
   const set = (change: Partial<ExerciseFilter>) => setFilter((current) => ({ ...current, ...change }))
+
+  // The search covers the name on screen as well as the stored one.
+  const found = (item: Exercise | CatalogueMovement) => matches(item, filter) || matches({ ...item, name: exerciseLabel(t, item.name) }, filter)
 
   const use = async (movement: CatalogueMovement, existing?: Exercise) => {
     const exercise = await adoptMovement(movement, existing)
@@ -55,17 +58,17 @@ export function ExerciseBrowser({ requiresLogging = false, onSelect }: { require
         />
       </Group>
       <Group title={t('Your exercises')}>
-        {library.filter((exercise) => matches(exercise, filter)).map((exercise) => (
+        {library.filter((exercise) => found(exercise)).map((exercise) => (
           <RowButton key={exercise.id} tone="plain" onClick={() => onSelect(exercise)} disabled={requiresLogging && !supportsLogging(exercise)}>
             <span className={styles.stack}>
-              <span>{exercise.name}</span>
+              <span>{exerciseLabel(t, exercise.name)}</span>
               <small>{t(exercise.track_progress ? 'Progress tracking' : 'History only')}</small>
             </span>
           </RowButton>
         ))}
       </Group>
       <Group title={t('Starter catalogue · 36 movements')} footer={t('Load, bodyweight, assistance and duration logging are supported. Distance-based set logging is not available.')}>
-        {catalogue.filter((movement) => matches(movement, filter)).map((movement) => (
+        {catalogue.filter((movement) => found(movement)).map((movement) => (
           <RowButton key={movement.id} tone="plain" onClick={() => setPending(movement)} testID={`catalogue-${movement.id}`}>
             <span className={styles.stack}>
               <span>{t(movement.name)}</span>
@@ -90,7 +93,7 @@ export function ExerciseBrowser({ requiresLogging = false, onSelect }: { require
               <Group title={t('Already saved under another name? Choose it below to keep its identity and routine references. No history is linked by name.')}>
                 {library.map((exercise) => (
                   <RowButton key={exercise.id} onClick={() => use(pending, exercise)} disabled={pending.measurement === 'Distance & duration'}>
-                    {t('Use {0}', [exercise.name])}
+                    {t('Use {0}', [exerciseLabel(t, exercise.name)])}
                   </RowButton>
                 ))}
               </Group>

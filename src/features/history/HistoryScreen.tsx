@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { db } from '../../data/db'
 import { live } from '../../data/repo'
 import type { Workout } from '../../data/types'
+import { exerciseLabel } from '../../domain/catalogue'
 import { useT } from '../../i18n'
 import { useCompletedWorkouts } from '../../store/hooks'
 import { useProfile } from '../../store/profile'
@@ -28,7 +29,7 @@ export function HistoryScreen() {
   const [editing, setEditing] = useState<Workout | null>(null)
   const [analysing, setAnalysing] = useState(false)
   const [query, setQuery] = useState('')
-  // Exercise names per workout, so the search also finds "Bench Press".
+  // Exercise names per workout, so the search also finds "Bench Press" and its translation.
   const names = useLiveQuery(async () => {
     const map = new Map<string, string[]>()
     for (const exercise of live(await db.workout_exercises.toArray())) map.set(exercise.workout_id, [...(map.get(exercise.workout_id) ?? []), exercise.exercise_name])
@@ -46,7 +47,7 @@ export function HistoryScreen() {
   const months = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase(locale)
     const matches = (workouts ?? []).filter(
-      (workout) => !needle || [t(workout.name), workout.notes ?? '', ...(names?.get(workout.id) ?? [])].some((text) => text.toLocaleLowerCase(locale).includes(needle)),
+      (workout) => !needle || [t(workout.name), workout.notes ?? '', ...(names?.get(workout.id) ?? []).flatMap((name) => [name, exerciseLabel(t, name)])].some((text) => text.toLocaleLowerCase(locale).includes(needle)),
     )
     const format = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' })
     const groups: { label: string; workouts: Workout[] }[] = []
@@ -136,7 +137,7 @@ function HistoryRow({ workout, onOpen }: { workout: Workout; onOpen: () => void 
       </span>
       <span className={styles.body}>
         <strong className={styles.name}>{t(workout.name)}</strong>
-        <small className={styles.muted}>{format({ weekday: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' })}</small>
+        <small className={styles.muted}>{format({ weekday: 'long', hour: 'numeric', minute: '2-digit' })}</small>
         {workout.cardio_type ? (
           <span className={styles.muted}>{cardioSummary(workout, distanceUnit, locale, t)}</span>
         ) : (
@@ -150,7 +151,7 @@ function HistoryRow({ workout, onOpen }: { workout: Workout; onOpen: () => void 
         {summary && (
           <span className={styles.chips}>
             {summary.names.map((name) => (
-              <span key={name}>{name}</span>
+              <span key={name}>{exerciseLabel(t, name)}</span>
             ))}
           </span>
         )}

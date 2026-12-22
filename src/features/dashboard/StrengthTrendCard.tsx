@@ -1,15 +1,15 @@
 import { ChevronDown, Minus, TrendingDown, TrendingUp } from 'lucide-react'
 import { useId, useState } from 'react'
 import type { WeightUnit } from '../../data/types'
-import { muscleLabel } from '../../domain/catalogue'
+import { exerciseLabel, muscleLabel } from '../../domain/catalogue'
 import { formatNumber, fromKilograms, loadTolerance } from '../../domain/measurement'
 import { trendWeeks, type StrengthTrend, type TrendSeries } from '../../domain/strengthTrend'
 import { useT, type Translate } from '../../i18n'
+import { useElementWidth } from '../../ui/useElementWidth'
 import styles from './trend.module.css'
 
 type Mode = 'muscle' | 'exercise'
 
-const width = 320
 const height = 150
 
 const signed = (value: number, locale: string, digits = 1) =>
@@ -26,7 +26,7 @@ export function StrengthTrendCard({ trend, unit }: { trend: StrengthTrend; unit:
   const [chosen, setChosen] = useState<Record<Mode, string | null>>({ muscle: null, exercise: null })
   const list = mode === 'muscle' ? trend.muscles : trend.exercises
   const selected = list.find((series) => series.id === chosen[mode]) ?? list[0]
-  const name = (series: TrendSeries) => (mode === 'muscle' ? muscleLabel(t, series.name) : series.name)
+  const name = (series: TrendSeries) => (mode === 'muscle' ? muscleLabel(t, series.name) : exerciseLabel(t, series.name))
   const percent = (value: number) => `${signed(value, locale)} %`
 
   return (
@@ -97,6 +97,7 @@ function Summary({ series, mode, unit, locale, t }: { series: TrendSeries; mode:
 
 function TrendChart({ series, mode, unit, label }: { series: TrendSeries; mode: Mode; unit: WeightUnit; label: string }) {
   const { t, locale } = useT()
+  const [svg, width] = useElementWidth<SVGSVGElement>(320)
   const values = series.points.map((point) => (mode === 'exercise' ? fromKilograms(unit, point.value) : point.value))
   const axisUnit = mode === 'exercise' ? unit : '%'
   const baseline = values[0] ?? 0
@@ -116,7 +117,7 @@ function TrendChart({ series, mode, unit, label }: { series: TrendSeries; mode: 
   const area = `${points.map(([px, py]) => `${px},${py}`).join(' ')} ${points.at(-1)![0]},${y(baseline)} ${points[0]![0]},${y(baseline)}`
   return (
     <div className={styles.chart}>
-      <svg viewBox={`0 0 ${width} ${height}`} className={styles.svg} role="img" aria-label={t('Strength trend of {0} in {1}', [label, axisUnit])}>
+      <svg ref={svg} viewBox={`0 0 ${width} ${height}`} className={styles.svg} role="img" aria-label={t('Strength trend of {0} in {1}', [label, axisUnit])}>
         <polygon points={area} className={styles.area} />
         <line x1={0} x2={width} y1={y(baseline)} y2={y(baseline)} className={styles.baseline} />
         <polyline points={points.map(([px, py]) => `${px},${py}`).join(' ')} className={styles.line} />

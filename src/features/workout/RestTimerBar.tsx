@@ -1,6 +1,7 @@
 import { Ellipsis, SkipForward, Square } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { Workout } from '../../data/types'
+import { exerciseLabel } from '../../domain/catalogue'
 import * as timer from '../../domain/restTimer'
 import { useT, type Translate } from '../../i18n'
 import { platform } from '../../platform'
@@ -61,7 +62,7 @@ export function useRestTimer(workout: Workout): RestTimer {
         id,
         deadline: new Date(state.deadline),
         title: t('Rest complete'),
-        body: state.exerciseName ? t('Your rest after {0} is complete.', [state.exerciseName]) : t('Ready for your next set.'),
+        body: state.exerciseName ? t('Your rest after {0} is complete.', [exerciseLabel(t, state.exerciseName)]) : t('Ready for your next set.'),
       })
     } else platform.notifications.cancel(id)
   }, [state.deadline, preferences.restNotifications])
@@ -101,7 +102,7 @@ export function RestTimerBar({ workout, onNotifications }: { workout: Workout; o
     <div className={styles.restBar} data-testid="restBar">
       <div className={styles.restText}>
         <strong data-testid={shown.phase === 'complete' ? 'restCompleteNotice' : 'restCountdown'}>{title}</strong>
-        <span>{state.exerciseName ?? t('Ready for your next set')}</span>
+        <span>{state.exerciseName ? exerciseLabel(t, state.exerciseName) : t('Ready for your next set')}</span>
       </div>
       {shown.phase === 'running' && (
         <button type="button" className={styles.restStop} aria-label={t('Stop rest timer')} onClick={() => void engine.cancelRest(workout.id)}>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { update } from '../../data/repo'
 import type { Exercise } from '../../data/types'
+import { exerciseLabel } from '../../domain/catalogue'
 import { loadInput, parseLoad } from '../../domain/measurement'
 import { useT } from '../../i18n'
 import { useProfile } from '../../store/profile'
@@ -35,7 +36,7 @@ function GoalEditorSheet({ exercise, onClose }: { exercise: Exercise; onClose: (
         </TextButton>
       }
     >
-      <Group title={exercise.name} footer={t('Aim for a positive weight. Reaching a goal fills the progress bar; you can then choose a new target.')}>
+      <Group title={exerciseLabel(t, exercise.name)} footer={t('Aim for a positive weight. Reaching a goal fills the progress bar; you can then choose a new target.')}>
         <TextRow label={t('Goal in {0}', [unit])} value={text} onChange={setText} inputMode="decimal" autoFocus />
       </Group>
       {exercise.goal_weight_kg != null && (

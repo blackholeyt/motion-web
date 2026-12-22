@@ -1,5 +1,6 @@
 import { Check, ChevronDown, ChevronUp, Ellipsis, Minus, Plus } from 'lucide-react'
 import { forwardRef, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { exerciseLabel } from '../../domain/catalogue'
 import { formatNumber, quantityLabel } from '../../domain/measurement'
 import type { Row } from '../../domain/sets'
 import { useT } from '../../i18n'
@@ -49,9 +50,13 @@ export function FocusView({ session, history, context, rowRefs, recordOpen, rest
   const afterNotice = useRef<string | null>(null)
   const rest = useRestTimer(session.workout)
 
+  // The card a scroll is heading to. The rest timer appearing mid-scroll resizes the list, and that must not send it back.
+  const heading = useRef<number | null>(null)
+
   const scrollToIndex = (index: number, smooth: boolean) => {
     const element = scroller.current
     if (!element) return
+    heading.current = index
     element.scrollTo({ top: index * element.clientHeight, behavior: smooth && !prefersReducedMotion() ? 'smooth' : 'auto' })
   }
 
@@ -60,7 +65,7 @@ export function FocusView({ session, history, context, rowRefs, recordOpen, rest
     scrollToIndex(activeRef.current, false)
     const element = scroller.current
     if (!element || typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(() => scrollToIndex(activeRef.current, false))
+    const observer = new ResizeObserver(() => scrollToIndex(heading.current ?? activeRef.current, false))
     observer.observe(element)
     return () => observer.disconnect()
   }, [])
@@ -180,8 +185,11 @@ export function FocusView({ session, history, context, rowRefs, recordOpen, rest
           aria-label={t('Set cards')}
           onScroll={(event) => {
             const element = event.currentTarget
+            if (heading.current !== null && Math.abs(element.scrollTop - heading.current * element.clientHeight) < 2) heading.current = null
             setActive(indexAtScroll(element.scrollTop, element.clientHeight, rows.length))
           }}
+          onPointerDown={() => (heading.current = null)}
+          onWheel={() => (heading.current = null)}
           data-testid="focusScroller"
         >
           {rows.map((row, index) => (
@@ -237,7 +245,7 @@ const FocusCard = forwardRef<SetRowHandle, CardProps>(function FocusCard(props, 
         </div>
         <div>
           <h2 id={`focus-title-${set.id}`} className={styles.focusTitle}>
-            {exercise.exercise_name}
+            {exerciseLabel(t, exercise.exercise_name)}
           </h2>
           <p className={styles.focusProgress}>{t('Set {0} of {1}', [index + 1, total])}</p>
         </div>
@@ -281,10 +289,10 @@ const FocusCard = forwardRef<SetRowHandle, CardProps>(function FocusCard(props, 
           )}
         </div>
         <button type="button" className={styles.focusCheck} disabled={skipped} aria-pressed={set.is_completed} data-testid={`complete-${set.set_index}`} onClick={() => void inputs.complete()}>
-          <Check size={30} aria-hidden="true" /> {t('Complete set')}
+          <Check size={30} aria-hidden="true" /> {t(set.is_completed ? 'Set completed' : 'Complete set')}
         </button>
         {following && (
-          <p className={styles.focusNext}>{t('Next: {0} · set {1}', [following.exercise.exercise_name, following.set.set_index])}</p>
+          <p className={styles.focusNext}>{t('Next: {0} · set {1}', [exerciseLabel(t, following.exercise.exercise_name), following.set.set_index])}</p>
         )}
       </article>
     </div>
