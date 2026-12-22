@@ -1,8 +1,9 @@
-import { CalendarPlus, Settings as SettingsIcon } from 'lucide-react'
+import { Settings as SettingsIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useT } from '../../i18n'
 import { useLiveQuery } from 'dexie-react-hooks'
+import { currentPlan } from '../../store/plan'
 import { usePreferences, useProfile } from '../../store/profile'
 import { completedHistory, useProgress } from '../../store/progress'
 import { useIsPhone } from '../../ui/useMediaQuery'
@@ -12,6 +13,7 @@ import { DraftLinks } from '../workout/DraftLinks'
 import { LastWorkoutCard } from './LastWorkoutCard'
 import { PastWorkoutPicker } from './PastWorkoutPicker'
 import { StartCard } from './StartCard'
+import { WeekStrip } from './WeekStrip'
 import { WorkoutPicker } from './WorkoutPicker'
 import styles from './dashboard.module.css'
 import { SkeletonBlock } from '../../ui/Skeleton'
@@ -27,6 +29,7 @@ export function DashboardScreen() {
   const preferences = usePreferences()
   const progress = useProgress()
   const history = useLiveQuery(completedHistory, [])
+  const plan = useLiveQuery(async () => (await currentPlan()) ?? null, [])
 
   // Refresh once a minute, like the iOS TimelineView, so "Today" and due dates roll over.
   useEffect(() => {
@@ -51,14 +54,10 @@ export function DashboardScreen() {
         <h1 className={styles.greeting}>{greeting}</h1>
       </header>
       <DraftLinks returnTo="/" />
-      <div className={styles.startGroup}>
-        <StartCard now={now} onChoose={() => setChoosing(true)} />
-        <button type="button" className={styles.pastButton} onClick={() => setLogging(true)} data-testid="logPastWorkout">
-          <CalendarPlus size={18} aria-hidden="true" /> {t('Log past workout')}
-        </button>
-      </div>
-      {history ? <LastWorkoutCard history={history} now={now} /> : <SkeletonBlock height={76} radius="var(--radius-card)" />}
-      {progress ? <ProgressCard progress={progress} /> : <SkeletonBlock height={132} radius="var(--radius-card)" />}
+      <StartCard now={now} history={history} onChoose={() => setChoosing(true)} onLogPast={() => setLogging(true)} />
+      {history && plan !== undefined ? <WeekStrip history={history} schedule={plan?.schedule ?? null} now={now} /> : <SkeletonBlock height={90} radius="var(--radius-l)" />}
+      {history ? <LastWorkoutCard history={history} now={now} /> : <SkeletonBlock height={76} radius="var(--radius-l)" />}
+      {progress ? <ProgressCard progress={progress} compact /> : <SkeletonBlock height={104} radius="var(--radius-l)" />}
       {preferences.bodyWeightTrackingVisible && <BodyWeightCard />}
       <WorkoutPicker open={choosing} onClose={() => setChoosing(false)} />
       <PastWorkoutPicker open={logging} onClose={() => setLogging(false)} />

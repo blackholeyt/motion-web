@@ -8,6 +8,7 @@ import { BlueprintsScreen } from '../features/blueprints/BlueprintsScreen'
 import { StarterPlansScreen } from '../features/blueprints/StarterPlansScreen'
 import { DashboardScreen } from '../features/dashboard/DashboardScreen'
 import { ProgressScreen } from '../features/dashboard/ProgressScreen'
+import { ExerciseScreen } from '../features/progress/ExerciseScreen'
 import { HistoryScreen } from '../features/history/HistoryScreen'
 import { OpeningProvider } from '../features/opening/OpeningContext'
 import { SettingsScreen } from '../features/settings/SettingsScreen'
@@ -49,6 +50,7 @@ export function App() {
               <Route path="blueprints/starter" element={<StarterPlansScreen />} />
               <Route path="blueprints/:id" element={<BlueprintDetailScreen />} />
               <Route path="progress" element={<ProgressScreen />} />
+              <Route path="progress/:id" element={<ExerciseScreen />} />
               <Route path="history" element={<HistoryScreen />} />
               <Route path="settings" element={<SettingsScreen />} />
               <Route path="*" element={<Navigate to="/" replace />} />

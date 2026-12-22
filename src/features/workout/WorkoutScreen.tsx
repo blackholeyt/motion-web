@@ -342,7 +342,7 @@ function WorkoutLoading() {
     <Loading page>
       <SkeletonBar />
       <SkeletonBlock height={8} radius="999px" />
-      <SkeletonBlock height="min(520px, 62dvh)" radius="var(--radius-card)" />
+      <SkeletonBlock height="min(520px, 62dvh)" radius="var(--radius-l)" />
     </Loading>
   )
 }

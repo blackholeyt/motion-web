@@ -123,7 +123,7 @@ Feste Größen:
 | Onboarding-Seite | Masthead mit Kategorie, Symbol 42 pt light action, Titel largeTitle semibold, Detail subheadline, Fußbereich mit Knöpfen, „Back“ und „n / N“ | `OnboardingPage.swift` |
 | Onboarding-Auswahl | Zeile mit Symbol in action, Titel headline, Chevron; surface, Radius 18, Rand | `OnboardingPage.swift` |
 | Abschnittsnavigation Blueprints | große Schaltfläche (aktiv: action-Text, action 14 % Hintergrund, Haken) und drei kleine (aktiv: semibold, 10 % Hintergrund, Jade-Strich 20 × 3 unten) | `BlueprintListView.swift` |
-| Rekord-Zeile Dashboard | Krone champagner in 36-pt-Kachel completedSurface Radius 10, Name, Datum, Gewicht, Chevron, optional Zielbalken | `DashboardComponents.swift` |
+| Rekord-Zeile Fortschritt | Web: Name, Datum oder Rest zum Ziel, Gewicht, Chevron, optional Zielbalken, ohne Krone. iOS: Krone champagner in 36-pt-Kachel | `DashboardComponents.swift` |
 | Pausen-Leiste | fest am unteren Rand, surface, obere Linie border | `FloatingRestTimer.swift` |
 | Demo-Banner | „DEMO · Synthetic data“ mit Kolben-Symbol und „Exit demo“ in action auf surface | `DemoSession.swift` |
 | Diagramme | Balken: aktuelle Woche/heute action, sonst chartHistory. Linien und Punkte action. Ziellinie gestrichelt 6/4 in secondaryText | `DashboardComponents.swift`, `BodyWeightViews.swift`, `SleepViews.swift` |

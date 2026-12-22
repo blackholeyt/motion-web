@@ -135,3 +135,13 @@
 | 2 | Pause | Der Countdown ersetzt die Satzkarten, bis die Pause endet, übersprungen wird oder jemand den nächsten Satz öffnet. Dann bleibt er als schmale Zeile stehen. Keine Knöpfe für ±15 Sekunden, wie zuvor entschieden. |
 | 3 | Vorschlagswerte | Die Werte vom letzten Mal bleiben Platzhalter und damit unterscheidbar, sind aber im Kontrast normaler Nebentexte. |
 | 4 | Größte Schriftstufe | Neu: `--text-4xl` nur für Gewicht, Wiederholungen und Pause. |
+
+## UI-Überarbeitung, Phase 4 (22.12.2026)
+
+| Nr | Punkt | Umsetzung |
+|---|---|---|
+| 1 | Startkarte | Nennt immer eine konkrete Einheit: mit Plan die geplante, ohne Plan einen Vorschlag (`suggestSession`). Vorgeschlagen wird die Routine, die am längsten pausiert hat, neue zuerst. Routinen, die 28 Tage weder trainiert noch angelegt wurden, fallen heraus. Grün ist nur noch der Knopf. |
+| 2 | Wochenleiste | Montag bis Sonntag der laufenden Woche. Geplante Tage zeigt sie nur, wenn der Plan feste Tage hat (`plannedDays`). Ein trainierter Tag öffnet das Training im Verlauf. |
+| 3 | Rekorde | Eine Zeile pro Übung ohne Krone. Ein Tipp öffnet die Detailseite, das Gewichtsziel wird dort bearbeitet. |
+| 4 | Detailseite pro Übung | `#/progress/:id` mit bestem Satz, Ziel, Verlauf und allen Einheiten. Reine Aufzeichnungen, keine geschätzte Maximalkraft. |
+| 5 | XP und Level | Auf der Übersicht kompakter und ohne Grün bei der XP-Zahl. Ränge weiter über den Info-Knopf. |

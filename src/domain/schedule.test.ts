@@ -1,4 +1,4 @@
-import { consume, newSchedule, nextTicket, withEditedRevision, type TrainingSchedule } from './schedule'
+import { consume, newSchedule, nextTicket, plannedDays, withEditedRevision, type TrainingSchedule } from './schedule'
 
 // Behaviour from TrainingSchedule.swift. 2026-11-02 is a Monday (Apple weekday 2).
 const monday = new Date(2026, 10, 2, 9)
@@ -55,5 +55,27 @@ describe('training schedule', () => {
     expect(edited.revision).not.toBe(state.revision)
     expect(consume(edited, ticket, monday)).toBeNull()
     expect(withEditedRevision(state, { ...state, enabled: false }).revision).toBe(state.revision)
+  })
+})
+
+describe('planned days of a week', () => {
+  const nextMonday = new Date(2026, 10, 9)
+
+  it('lists the training days of a rotation from today on', () => {
+    const state = rotation({ weekdays: [2, 4, 6] }) // Monday, Wednesday, Friday
+    expect(plannedDays(state, monday, nextMonday)).toEqual(['2026-11-02', '2026-11-04', '2026-11-06'])
+    const done = consume(state, nextTicket(state, monday)!, monday)!
+    expect(plannedDays(done, monday, nextMonday)).toEqual(['2026-11-04', '2026-11-06'])
+  })
+
+  it('names no day for a rotation without fixed days or a paused plan', () => {
+    expect(plannedDays(rotation(), monday, nextMonday)).toEqual([])
+    expect(plannedDays({ ...rotation({ weekdays: [2] }), enabled: false }, monday, nextMonday)).toEqual([])
+  })
+
+  it('leaves out fixed weekdays that are already done', () => {
+    const state: TrainingSchedule = { ...newSchedule(new Date(2026, 10, 1)), enabled: true, mode: 'weekdays', entries: [{ id: 'mon', blueprintID: 'push', weekday: 2 }, { id: 'thu', blueprintID: 'legs', weekday: 5 }] }
+    expect(plannedDays(state, monday, nextMonday)).toEqual(['2026-11-02', '2026-11-05'])
+    expect(plannedDays(consume(state, nextTicket(state, monday)!, monday)!, monday, nextMonday)).toEqual(['2026-11-05'])
   })
 })

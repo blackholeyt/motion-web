@@ -82,7 +82,7 @@ export function HistoryScreen() {
       {workouts === undefined && (
         <Loading>
           {[0, 1, 2].map((index) => (
-            <SkeletonBlock key={index} height={84} radius="var(--radius-row)" />
+            <SkeletonBlock key={index} height={84} radius="var(--radius-m)" />
           ))}
         </Loading>
       )}

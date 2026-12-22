@@ -126,3 +126,20 @@ export function withEditedRevision(original: TrainingSchedule | null, edited: Tr
   if (!changed) return edited
   return { ...edited, revision: crypto.randomUUID(), rotationToken: crypto.randomUUID(), notBefore: null, consumed: [] }
 }
+
+/** The days from today up to (not including) `end` that the plan has a session for. A rotation without fixed days names none. */
+export function plannedDays(state: TrainingSchedule, now: Date, end: Date): string[] {
+  const next = nextTicket(state, now)
+  if (!next || (state.mode === 'rotation' && state.weekdays.length === 0)) return []
+  const days: string[] = []
+  for (let date = new Date(next.date); date < end; date = addDays(date, 1)) {
+    const weekday = appleWeekday(date)
+    const entry = state.entries.find((candidate) => candidate.weekday === weekday)
+    const due =
+      state.mode === 'rotation'
+        ? state.weekdays.includes(weekday)
+        : entry !== undefined && !state.consumed.includes(`${entry.id}/${dayKey(date)}`)
+    if (due) days.push(dayKey(date))
+  }
+  return days
+}

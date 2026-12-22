@@ -1,6 +1,6 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { useLayoutEffect, type ComponentType } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { TrendingUp, History as HistoryIcon, LayoutGrid, ListChecks, Settings as SettingsIcon } from 'lucide-react'
-import type { ComponentType } from 'react'
 import { useT } from '../i18n'
 import styles from './shell.module.css'
 
@@ -16,6 +16,12 @@ const tabs: { to: string; label: string; icon: ComponentType<{ size?: number; st
 /** Bottom tab bar on phones, a sidebar from tablet width. */
 export function AppShell() {
   const { t } = useT()
+  const { pathname } = useLocation()
+  // Every screen starts at its top, however far the previous one was scrolled.
+  useLayoutEffect(() => {
+    // Braces matter: current browsers return a promise here, which React would take for a cleanup function.
+    window.scrollTo(0, 0)
+  }, [pathname])
   return (
     <div className={styles.shell}>
       <nav className={styles.nav} aria-label="Motion">

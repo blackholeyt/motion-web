@@ -1,0 +1,151 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.top {
+  margin: 0 -8px -20px;
+}
+
+.top button {
+  display: inline-flex;
+  align-items: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.header p {
+  margin: 6px 0 0;
+  color: var(--secondary-text);
+}
+
+.card {
+  padding: 20px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.label {
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--secondary-text);
+}
+
+.best {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  margin: 2px 0;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.best strong {
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.best span {
+  font-size: var(--text-l);
+  color: var(--secondary-text);
+}
+
+.goal {
+  margin-top: 18px;
+}
+
+.goal p {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 0;
+  font-size: var(--text-s);
+  color: var(--secondary-text);
+}
+
+.goalButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  margin: 10px 0 -10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--action);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.empty {
+  margin: 0;
+  color: var(--secondary-text);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section h2 {
+  margin: 0;
+  font-size: var(--text-l);
+}
+
+.sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-l);
+  background: var(--border);
+  list-style: none;
+}
+
+.sessions button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 14px 10px 18px;
+  border: 0;
+  background: var(--surface);
+  text-align: left;
+}
+
+.sessions button > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sessions strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sessions small {
+  font-size: var(--text-xs);
+  color: var(--secondary-text);
+}
+
+.sessions svg {
+  flex: none;
+  color: var(--secondary-text);
+}

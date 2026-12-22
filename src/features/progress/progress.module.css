@@ -49,6 +49,23 @@
   flex-wrap: wrap;
 }
 
+.compact {
+  gap: 8px;
+  padding: 16px 18px;
+}
+
+.compact .level {
+  font-size: var(--text-m);
+}
+
+.compact .xp {
+  color: var(--secondary-text);
+}
+
+.compact .track {
+  height: 6px;
+}
+
 .level {
   font-family: var(--font-display);
   font-size: var(--text-xl);
