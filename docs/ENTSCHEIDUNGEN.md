@@ -126,3 +126,12 @@
 | 1 | Stil | „Ruhig und edel“, vom Nutzer gewählt. Regeln in `DESIGN.md`, Abschnitt „Designsystem der Web-App“. |
 | 2 | Schrift | Red Hat Display statt `ui-rounded`: gleiches Bild auf iPhone, Android und Desktop. Selbst gehostet, damit keine Daten an Schrift-Anbieter gehen und die App offline funktioniert. |
 | 3 | Feste Werte | 7 Schriftgrößen und 4 Radien als Variablen, mit Test abgesichert. |
+
+## UI-Überarbeitung, Phase 3 (22.12.2026)
+
+| Nr | Punkt | Umsetzung |
+|---|---|---|
+| 1 | Zählung | „Satz 1 von 3“ zählt innerhalb der Übung, Aufwärmsätze getrennt (`setPosition`). Der Gesamtstand steht weiter oben neben dem Fortschrittsbalken. |
+| 2 | Pause | Der Countdown ersetzt die Satzkarten, bis die Pause endet, übersprungen wird oder jemand den nächsten Satz öffnet. Dann bleibt er als schmale Zeile stehen. Keine Knöpfe für ±15 Sekunden, wie zuvor entschieden. |
+| 3 | Vorschlagswerte | Die Werte vom letzten Mal bleiben Platzhalter und damit unterscheidbar, sind aber im Kontrast normaler Nebentexte. |
+| 4 | Größte Schriftstufe | Neu: `--text-4xl` nur für Gewicht, Wiederholungen und Pause. |

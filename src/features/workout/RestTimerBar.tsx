@@ -1,5 +1,5 @@
-import { Ellipsis, SkipForward, Square } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { ChevronRight, Ellipsis, SkipForward, Square } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import type { Workout } from '../../data/types'
 import { exerciseLabel } from '../../domain/catalogue'
 import * as timer from '../../domain/restTimer'
@@ -115,30 +115,82 @@ export function RestTimerBar({ workout, onNotifications }: { workout: Workout; o
   )
 }
 
+const ringRadius = 22
+const ringLength = 2 * Math.PI * ringRadius
+
+/** The share of the rest still left, as a ring that empties. */
+function RestRing({ rest, className }: { rest: RestTimer; className: string | undefined }) {
+  const { state, shown } = rest
+  const left = shown.phase === 'running' ? Math.min(1, shown.remaining / Math.max(1, state.duration)) : 0
+  return (
+    <svg className={className} viewBox="0 0 52 52" aria-hidden="true">
+      <circle cx="26" cy="26" r={ringRadius} className={styles.restRingTrack} />
+      <circle cx="26" cy="26" r={ringRadius} className={styles.restRingValue} strokeDasharray={ringLength} strokeDashoffset={ringLength * (1 - left)} />
+    </svg>
+  )
+}
+
+export interface UpcomingSet {
+  name: string
+  position: string
+  /** Load and repetitions, or null when nothing is known yet. */
+  plan: string | null
+}
+
+/** The rest in the focus view: it takes the place of the set cards, with the time and the next set as the only content. */
+export function RestStage({ workoutID, rest, upcoming, onShowSet, onNotifications }: { workoutID: string; rest: RestTimer; upcoming: UpcomingSet; onShowSet: () => void; onNotifications: () => void }) {
+  const { t } = useT()
+  const stage = useRef<HTMLElement>(null)
+  const { shown } = rest
+  // The button that was just pressed sits on the covered card, so focus moves here.
+  useEffect(() => stage.current?.focus({ preventScroll: true }), [])
+  if (shown.phase !== 'running') return null
+  return (
+    <section ref={stage} tabIndex={-1} className={styles.restStage} aria-label={t('Rest')} data-testid="restStage">
+      <div className={styles.restStageMenu}>
+        <Menu label={t('Rest timer options')} icon={<Ellipsis size={20} />} items={restMenu(t, workoutID, rest, onNotifications)} />
+      </div>
+      <div className={styles.restDial}>
+        <RestRing rest={rest} className={styles.restDialRing} />
+        <span className={styles.restDialText} data-testid="restCountdown">
+          <small>{t('Rest')}</small> <strong>{clock(shown.remaining)}</strong>
+        </span>
+      </div>
+      <button type="button" className={styles.restNext} onClick={onShowSet} data-testid="restNextSet">
+        <span>
+          <small>{t('Up next')}</small>
+          <strong>{upcoming.name}</strong>
+          <span className={styles.restDetail}>
+            <span>{upcoming.position}</span>
+            {upcoming.plan && <span className={styles.restPlan}>{upcoming.plan}</span>}
+          </span>
+        </span>
+        <ChevronRight size={20} aria-hidden="true" />
+      </button>
+      <button type="button" className={styles.restSkip} onClick={() => void engine.skipRest(workoutID)} data-testid="restSkip">
+        {t('Skip rest')}
+      </button>
+    </section>
+  )
+}
+
 /**
- * The rest in the focus view: a big countdown with a ring above the set cards.
+ * The rest as a slim row above the set cards, once someone looks at a set during the rest.
  * The timer itself (useRestTimer) runs once in the focus view; this only shows it.
  */
-export function RestPanel({ workoutID, rest, onNotifications, className = '' }: { workoutID: string; rest: RestTimer; onNotifications: () => void; className?: string }) {
+export function RestPanel({ workoutID, rest, onNotifications, onExpand, className = '' }: { workoutID: string; rest: RestTimer; onNotifications: () => void; onExpand?: () => void; className?: string }) {
   const { t } = useT()
-  const { state, shown } = rest
+  const { shown } = rest
   if (shown.phase === 'idle') return null
   const running = shown.phase === 'running'
-  const progress = running ? Math.min(1, shown.remaining / Math.max(1, state.duration)) : 0
-  const radius = 22
-  const circumference = 2 * Math.PI * radius
   return (
     <div className={`${styles.restPanel} ${running ? '' : styles.restPanelDone} ${className}`} data-testid="restPanel">
-      <svg className={styles.restRing} viewBox="0 0 52 52" aria-hidden="true">
-        <circle cx="26" cy="26" r={radius} className={styles.restRingTrack} />
-        <circle cx="26" cy="26" r={radius} className={styles.restRingValue} strokeDasharray={circumference} strokeDashoffset={circumference * (1 - progress)} />
-      </svg>
+      <RestRing rest={rest} className={styles.restRing} />
       <div className={styles.restPanelText}>
         {running ? (
-          <span data-testid="restCountdown">
-            <small>{t('Rest')}</small>{' '}
-            <strong>{clock(shown.remaining)}</strong>
-          </span>
+          <button type="button" className={styles.restExpand} title={t('Show large countdown')} onClick={onExpand} data-testid="restCountdown">
+            <small>{t('Rest')}</small> <strong>{clock(shown.remaining)}</strong>
+          </button>
         ) : (
           <strong data-testid="restCompleteNotice">{t('Rest complete')}</strong>
         )}

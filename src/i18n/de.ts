@@ -107,7 +107,6 @@ export const de: Record<string, string> = {
   Muscle: 'Muskel',
   'Name, equipment or muscle': 'Name, Gerät oder Muskel',
   'New Blueprint': 'Neue Routine',
-  'Next: {0} · set {1}': 'Als Nächstes: {0} · Satz {1}',
   'No strength blueprints yet. Start freestyle or create a plan in Blueprints.': 'Noch keine Kraft-Routinen. Starte frei oder lege unter Routinen einen Plan an.',
   None: 'Keine',
   'Not tracked': 'Nicht erfasst',
@@ -656,7 +655,11 @@ export const de: Record<string, string> = {
   '6 weeks': '6 Wochen',
 
   // Focus view of the active workout.
+  'Next: {0} · set {1}': 'Als Nächstes: {0} · Satz {1}',
   'Set {0} of {1}': 'Satz {0} von {1}',
+  'Warm-up {0} of {1}': 'Aufwärmsatz {0} von {1}',
+  'Up next': 'Als Nächstes',
+  'Show large countdown': 'Countdown groß anzeigen',
   'Complete set': 'Satz abschließen',
   'Set completed': 'Satz erledigt',
   'Targets, measurement, notes and rest overrides belong to this routine. Manage shared exercise PR tracking in the exercise library. Use the arrows to change the order and the bin to remove an exercise.':

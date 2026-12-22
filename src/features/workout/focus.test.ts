@@ -1,4 +1,4 @@
-import { currentSetIndex, indexAtScroll, nextOpenIndex, segmentGroups } from './focus'
+import { currentSetIndex, indexAtScroll, nextOpenIndex, segmentGroups, setPosition } from './focus'
 
 const row = (is_completed: boolean, is_skipped = false) => ({ set: { is_completed, is_skipped } })
 
@@ -43,5 +43,19 @@ describe('segmentGroups', () => {
   it('keeps a superset together and splits an exercise that comes back later', () => {
     const rows = [row('a', 'A'), row('b', 'A'), row('a', 'A'), row('c'), row('a')]
     expect(segmentGroups(rows).map((group) => group.indices)).toEqual([[0, 1, 2], [3], [4]])
+  })
+})
+
+describe('setPosition', () => {
+  const row = (id: string, exercise: string, is_warm_up = false) => ({ set: { id, is_warm_up }, exercise: { id: exercise } })
+
+  it('counts within the exercise, with warm-ups on their own', () => {
+    const rows = [row('w', 'a', true), row('a1', 'a'), row('a2', 'a'), row('b1', 'b')]
+    expect(rows.map((each) => setPosition(rows, each))).toEqual([{ number: 1, total: 1 }, { number: 1, total: 2 }, { number: 2, total: 2 }, { number: 1, total: 1 }])
+  })
+
+  it('ignores the other exercise between the rounds of a superset', () => {
+    const rows = [row('a1', 'a'), row('b1', 'b'), row('a2', 'a'), row('b2', 'b')]
+    expect(setPosition(rows, rows[2]!)).toEqual({ number: 2, total: 2 })
   })
 })

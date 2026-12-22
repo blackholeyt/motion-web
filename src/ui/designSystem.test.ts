@@ -10,7 +10,7 @@ const sheets = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((
 test.each(sheets)('%s uses the shared type scale and radii', (file) => {
   const css = readFileSync(join(root, file), 'utf8')
   const sizes = [...css.matchAll(/font-size:\s*([^;]+);/g)].map((match) => match[1]!)
-  const strays = sizes.filter((size) => !/^var\(--text-(xs|s|m|l|xl|2xl|3xl)\)$/.test(size))
+  const strays = sizes.filter((size) => !/^var\(--text-(xs|s|m|l|xl|2xl|3xl|4xl)\)$/.test(size))
   if (ownSizes.some((name) => file.endsWith(name))) expect(strays.filter((size) => !/^(clamp|min)\(|^10px$/.test(size))).toEqual([])
   else expect(strays).toEqual([])
 

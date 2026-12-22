@@ -192,6 +192,30 @@ export function comparisonText(
   return t('Previous: {0}', [weight]) + qualifier + (needsReps(measurement, trackReps) ? t(' × {0} reps', [reps]) : '') + date + baseline
 }
 
+/** What the next set will be: typed values first, last time's values for empty fields. Null when nothing is known yet. */
+export function plannedText(
+  set: SetLog,
+  measurement: Measurement,
+  previous: HistoricalSet | undefined,
+  unit: WeightUnit,
+  trackReps: boolean,
+  locale: string,
+  t: (text: string, values?: (string | number)[]) => string,
+): string | null {
+  const typed = quantityText(set, measurement, unit, locale).trim()
+  if (measurement === 'Duration') {
+    const seconds = typed || (previous?.durationSeconds != null ? formatNumber(previous.durationSeconds, locale) : '')
+    return seconds ? t('{0} seconds', [seconds]) : null
+  }
+  const setsUnit = setUnit(set, unit)
+  const load = typed || (previous ? loadInput(setsUnit, previous.weight, locale) : '')
+  const reps = needsReps(measurement, trackReps) ? repsText(set).trim() || (previous?.reps ? String(previous.reps) : '') : ''
+  // Bodyweight without added load reads as plain repetitions.
+  const shownLoad = load && !(measurement === 'Bodyweight reps' && parseNumber(load) === 0) ? `${load} ${setsUnit}` : ''
+  if (shownLoad && reps) return shownLoad + t(' × {0} reps', [reps])
+  return shownLoad || (reps ? t('{0} reps', [reps]) : null)
+}
+
 export function resultLabel(set: SetLog, measurement: Measurement, unit: WeightUnit, locale: string, t: (text: string, values?: (string | number)[]) => string): string {
   if (measurement === 'Duration') return t('{0} seconds', [formatNumber(set.duration_seconds ?? 0, locale)])
   const load = `${formatNumber(fromKilograms(unit, set.weight_kg), locale)} ${unit}`

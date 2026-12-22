@@ -5,7 +5,7 @@
 Richtung: **ruhig und edel**. Auffallen dürfen nur die Zahlen und die eine Hauptaktion pro Bildschirm. Die Werte stehen in `src/ui/theme.css`; `src/ui/designSystem.test.ts` schlägt fehl, wenn ein Stylesheet eigene Größen oder Radien einführt. Wo dieser Abschnitt der alten App weiter unten widerspricht, gilt dieser Abschnitt.
 
 - **Schrift:** Red Hat Display (SIL Open Font License, selbst gehostet, offline im Precache) für Titel und große Zahlen, höchstens Stärke 600. Alles andere bleibt Systemschrift. Lizenztext: `public/licenses/red-hat-display.txt`.
-- **Größen:** `--text-xs` 12, `-s` 14, `-m` 17, `-l` 20, `-xl` 26, `-2xl` 34, `-3xl` 44 px. Ausnahmen: Opening und die Abschluss-Bildschirme, die auf eine Seite passen müssen.
+- **Größen:** `--text-xs` 12, `-s` 14, `-m` 17, `-l` 20, `-xl` 26, `-2xl` 34, `-3xl` 44, `-4xl` 56 px. Die größte Stufe gehört allein den Zahlen im Training: Gewicht, Wiederholungen, Pause. Ausnahmen: Opening und die Abschluss-Bildschirme, die auf eine Seite passen müssen.
 - **Radien:** `--radius-l` 22 (Karten), `-m` 14 (Zeilen, Knöpfe), `-s` 10 (kleine Bedienelemente), `-full` (Pillen, Kreise).
 - **Jade** steht für Aktion, Erfolg und die Messwerte in Diagrammen. Auswahl (Tab, Segment, Bereich) ist neutral: `--selected`. **Champagner** steht für Rekorde und Ziele.
 - **Gefüllte Knöpfe** haben immer `--action-fill` mit Text in `--on-action`, in Hell und Dunkel. Verläufe auf Flächen gibt es nicht mehr, außer am Zielbalken.

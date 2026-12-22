@@ -55,8 +55,10 @@ test('a workout opens in the focus view with the first set as one big card', asy
   const card = page.getByTestId('set-Bench Press-1')
   await expect(card).toBeInViewport({ ratio: 1 })
   await expect(card.getByRole('heading', { name: 'Bench Press' })).toBeVisible()
-  await expect(card).toContainText('Set 1 of 9')
-  await expect(card).toContainText('Next: Bench Press · set 2')
+  await expect(card).toContainText('Set 1 of 3')
+  // The next set is only worth a line when it is another exercise.
+  await expect(card).not.toContainText('Next:')
+  await expect(page.getByTestId('set-Bench Press-3')).toContainText('Next: Overhead Press')
   await expect(card.getByTestId('setLoad-1')).toBeVisible()
   await expect(card.getByTestId('setReps-1')).toBeVisible()
   // The full list is not mounted at the same time.
@@ -76,12 +78,22 @@ test('ticking a set scrolls on to the next unfinished set', async ({ page }) => 
   await expect(page.getByTestId('completedSetCount')).toHaveText('1 / 9')
   await expectActive(page, 1)
   await expect(page.getByTestId('set-Bench Press-2')).toBeInViewport({ ratio: 1 })
-  await expect(page.getByTestId('restCountdown')).toContainText('Rest')
 
-  // The rest shows big on the card on screen, without −15 / +15 buttons.
-  await expect(page.getByTestId('restPanel').getByTestId('restCountdown')).toBeVisible()
+  // The rest takes the place of the cards and names the next set, without −15 / +15 buttons.
+  const stage = page.getByTestId('restStage')
+  await expect(stage.getByTestId('restCountdown')).toContainText('Rest')
+  await expect(stage.getByTestId('restNextSet')).toContainText('Bench Press')
+  await expect(stage.getByTestId('restNextSet')).toContainText('Set 2 of 3')
   await expect(page.getByTestId('restPlus')).toHaveCount(0)
   await expect(page.getByTestId('restMinus')).toHaveCount(0)
+
+  // Opening the next set keeps the rest running in a slim row; tapping it brings the countdown back.
+  await stage.getByTestId('restNextSet').click()
+  await expect(stage).toHaveCount(0)
+  await expect(page.getByTestId('restPanel')).toBeVisible()
+  await page.getByTestId('restPanel').getByTestId('restCountdown').click()
+  await expect(stage).toBeVisible()
+  await stage.getByTestId('restNextSet').click()
 
   // A set that cannot be completed (no reps) keeps the card and shows a short note instead of a dialog.
   const second = page.getByTestId('set-Bench Press-2')
@@ -91,6 +103,21 @@ test('ticking a set scrolls on to the next unfinished set', async ({ page }) => 
   await expect(page.getByRole('alertdialog')).toHaveCount(0)
   expect(await activeIndex(page)).toBe(1)
   await expect(page.getByTestId('completedSetCount')).toHaveText('1 / 9')
+})
+
+test('the rest ends into the next set, and Enter never completes a covered set', async ({ page }) => {
+  await startPush(page)
+  const first = page.getByTestId('set-Bench Press-1')
+  await first.getByTestId('setLoad-1').fill('60')
+  await first.getByTestId('setReps-1').fill('8')
+  await first.getByTestId('complete-1').click()
+  await expectActive(page, 1)
+  await expect(page.getByTestId('restStage')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('restStage')).toHaveCount(0)
+  await expect(page.getByTestId('restCompleteNotice')).toBeVisible()
+  await expect(page.getByTestId('completedSetCount')).toHaveText('1 / 9')
+  await expect(page.getByTestId('set-Bench Press-2')).toBeInViewport({ ratio: 1 })
 })
 
 test('the arrow buttons and scrolling change the card; cards snap vertically', async ({ page }) => {
@@ -193,6 +220,12 @@ for (const [name, viewport, safe] of [
     expect(checkBox.y + checkBox.height).toBeLessThanOrEqual(viewport.height - safe.bottom)
     expect(cardBox.y).toBeGreaterThanOrEqual(nav.y + nav.height - 1)
     expect(nav.height).toBeGreaterThanOrEqual(44)
+    // The rest fits as well: countdown, next set and skip button at once.
+    await card.getByTestId('setLoad-1').fill('60')
+    await card.getByTestId('setReps-1').fill('8')
+    await check.click()
+    await expectActive(page, 1)
+    for (const id of ['restCountdown', 'restNextSet', 'restSkip']) await expect(page.getByTestId(id)).toBeInViewport({ ratio: 1 })
     await page.screenshot({ path: `test-results/iphone-focus/${name.replace(' ', '-')}.png` })
   })
 }

@@ -45,3 +45,15 @@ export function segmentGroups(rows: Groupable[]): { key: string; indices: number
   })
   return groups
 }
+
+/** The part of a set row its position is counted from. */
+interface Countable {
+  set: { id: string; is_warm_up: boolean }
+  exercise: { id: string }
+}
+
+/** Position of a set within its exercise. Warm-ups and working sets count separately, like the set badges. */
+export function setPosition(rows: Countable[], row: Countable): { number: number; total: number } {
+  const siblings = rows.filter((other) => other.exercise.id === row.exercise.id && other.set.is_warm_up === row.set.is_warm_up)
+  return { number: siblings.findIndex((other) => other.set.id === row.set.id) + 1, total: siblings.length }
+}
