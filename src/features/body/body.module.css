@@ -4,8 +4,8 @@
   gap: 12px;
   padding: 20px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-l);
 }
 
 .between {
@@ -24,7 +24,7 @@
 
 .title {
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: var(--text-m);
 }
 
 .link {
@@ -36,13 +36,14 @@
 }
 
 .big {
-  font-size: 1.75rem;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .lead {
-  font-size: 1.25rem;
+  font-size: var(--text-l);
   font-weight: 500;
 }
 
@@ -53,12 +54,12 @@
 .caption,
 .muted {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--text-s);
   color: var(--secondary-text);
 }
 
 .muted {
-  font-size: 0.9375rem;
+  font-size: var(--text-s);
 }
 
 .primary {
@@ -68,9 +69,9 @@
   gap: 8px;
   min-height: 44px;
   border: 0;
-  border-radius: var(--radius-button);
-  background: var(--action);
-  color: var(--on-accent);
+  border-radius: var(--radius-m);
+  background: var(--action-fill);
+  color: var(--on-action);
   font-weight: 600;
 }
 
@@ -107,7 +108,7 @@
 .axis {
   display: flex;
   justify-content: space-between;
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   color: var(--secondary-text);
 }
 
@@ -115,7 +116,7 @@
   margin: 0;
   padding: 8px 16px;
   color: #ff8a80;
-  font-size: 0.8125rem;
+  font-size: var(--text-s);
 }
 
 .entry {
@@ -170,7 +171,7 @@
   border: 0;
   background: none;
   color: var(--secondary-text);
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
 }
 
 .barArea {

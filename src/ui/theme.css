@@ -11,6 +11,7 @@
   --text: #f4f7f6;
   --secondary-text: #aebac1;
   --border: #344249;
+  --card-border: transparent;
   --action: #a5ddcb;
   --on-accent: #10271f;
   --achievement: #e4c58f;
@@ -30,6 +31,7 @@
   --text: #0d1114;
   --secondary-text: #495a62;
   --border: #cdd7d5;
+  --card-border: #e2e9e7;
   --action: #00624f;
   --on-accent: #ffffff;
   --achievement: #72521c;
@@ -49,6 +51,7 @@
     --surface: #202a30;
     --secondary-text: #dce5e9;
     --border: #84979f;
+    --card-border: var(--border);
     --action: #c8f5e5;
     --achievement: #ffe2ab;
     --achievement-highlight: #fff2d9;
@@ -60,6 +63,7 @@
     --surface: #ffffff;
     --secondary-text: #495a62;
     --border: #667a73;
+    --card-border: var(--border);
     --action: #004737;
     --achievement: #513500;
     --achievement-highlight: #513500;
@@ -71,20 +75,30 @@
 :root {
   /* Filled action surfaces stay light so their dark labels have stable contrast. */
   --action-fill: #7bc9b2;
-  --action-highlight: #d7f2e7;
   --on-action: #10271f;
   --on-action-secondary: #294e41;
-  --action-gradient: linear-gradient(135deg, var(--action-highlight), var(--action-fill));
 
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-rounded: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+  /* Titles and numbers. Everything else stays in the system font. */
+  --font-display: 'Red Hat Display Variable', system-ui, -apple-system, sans-serif;
 
-  --radius-card: 24px;
-  --radius-start: 26px;
-  --radius-row: 20px;
-  --radius-choice: 18px;
-  --radius-button: 14px;
-  --radius-input: 10px;
+  /* The whole type scale: nothing on screen uses another size, except the opening and the finish screens that fit one page. */
+  --text-xs: 0.75rem;
+  --text-s: 0.875rem;
+  --text-m: 1.0625rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.125rem;
+  --text-3xl: 2.75rem;
+
+  /* Cards and sheets, rows and buttons, small controls, pills. m minus 4px padding is s, so nested corners stay parallel. */
+  --radius-l: 22px;
+  --radius-m: 14px;
+  --radius-s: 10px;
+  --radius-full: 999px;
+
+  /* Selection is neutral. Green is for actions and success, champagne for records. */
+  --selected: color-mix(in srgb, var(--text) 11%, transparent);
 
   --tap: 44px;
   --safe-top: env(safe-area-inset-top, 0px);

@@ -59,7 +59,7 @@ function Welcome() {
   if (demo) return <MiniDemo onClose={() => setDemo(false)} onStart={() => setPage(1)} />
   return (
     <OnboardingPage
-      category="YOUR TRAINING"
+      category="Your training"
       title={t(welcomeTitles[page]!)}
       detail={t(welcomeDetails[page]!)}
       icon={page === 0 ? Sparkles : Dumbbell}
@@ -137,7 +137,7 @@ function TemplatePages({ progress }: { progress: OnboardingProgress }) {
     })
   return (
     <OnboardingPage
-      category="YOUR TEMPLATE"
+      category="Your template"
       title={t(page < 3 ? templateTitles[page]! : 'One exercise at a time.')}
       detail={t(page < 3 ? templateDetails[page]! : 'Review your template. Your workout starts only when you choose Start workout.')}
       icon={page < 2 ? SlidersHorizontal : ListChecks}
@@ -226,7 +226,7 @@ function OwnRoutine({ progress }: { progress: OnboardingProgress }) {
     })
   return (
     <OnboardingPage
-      category="YOUR ROUTINE"
+      category="Your routine"
       title={t('Create my own routine')}
       detail={t('Add exercises next. Your workout starts only when you choose Start workout.')}
       icon={NotebookPen}
@@ -251,7 +251,7 @@ function Freestyle() {
   const { run, dialog } = useGuardedAction()
   return (
     <OnboardingPage
-      category="FREESTYLE"
+      category="Freestyle"
       title={t('Train without a template')}
       detail={t('Choose exercises as you go. Record only what you actually do.')}
       icon={Shuffle}

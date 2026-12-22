@@ -146,7 +146,7 @@ function SummaryScreen({ name, stats, note, recap }: CelebrationProps) {
     <>
       <header className={styles.headline}>
         <CheckCircle2 className={styles.doneIcon} aria-hidden="true" />
-        <span className={styles.eyebrowAction}>{t('SESSION COMPLETE')}</span>
+        <span className={styles.eyebrowAction}>{t('Session complete')}</span>
         <h1>{t('Session saved.')}</h1>
         <p className={styles.muted}>{t(name)}</p>
       </header>
@@ -196,7 +196,7 @@ function XPReward({ name, award, totalXP }: { name: string; award: XPAward; tota
     <>
       <div className={styles.headline} role="status" aria-label={summary} data-testid="xpRewardSummary" data-name={name}>
         <span className={frame.leveledUp ? styles.eyebrowAchievement : styles.eyebrowAction} aria-hidden="true">
-          {t(frame.rankedUp ? 'RANK UNLOCKED' : frame.leveledUp ? 'LEVEL UP' : 'SESSION COMPLETE')}
+          {t(frame.rankedUp ? 'Rank unlocked' : frame.leveledUp ? 'Level up' : 'Session complete')}
         </span>
         <h1 aria-hidden="true">{frame.rankedUp ? t(frame.progress.rank.name) : frame.leveledUp ? t('Level {0}', [frame.progress.level]) : t('You earned this.')}</h1>
         <span className={styles.bigXP} aria-hidden="true">
@@ -217,7 +217,7 @@ function HighlightsScreen({ recap, unit }: { recap: WorkoutRecap; unit: WeightUn
     <>
       <header className={`${styles.headline} ${styles.compactHeadline}`}>
         {records > 0 ? <Trophy className={styles.trophy} aria-hidden="true" /> : <TrendingUp className={styles.doneIcon} aria-hidden="true" />}
-        <span className={records > 0 ? styles.eyebrowAchievement : styles.eyebrowAction}>{t(records > 0 ? 'LOAD RECORD' : 'RECORDED LOAD IMPROVEMENTS')}</span>
+        <span className={records > 0 ? styles.eyebrowAchievement : styles.eyebrowAction}>{t(records > 0 ? 'Load record' : 'Recorded load improvements')}</span>
         <h1>{records > 0 ? t('{0} new records', [records]) : t('Better than last time')}</h1>
       </header>
       <ul className={styles.highlights}>
@@ -278,7 +278,7 @@ function WeekScreen({ weeks, consistencyDays }: { weeks: TrainingWeek[]; consist
     <>
       <header className={styles.headline}>
         <CalendarCheck className={styles.doneIcon} aria-hidden="true" />
-        <span className={styles.eyebrowAction}>{t('THIS WEEK')}</span>
+        <span className={styles.eyebrowAction}>{t('This week')}</span>
         <h1>{t('{0} workouts this week', [thisWeek])}</h1>
       </header>
       <div className={styles.weekChart} role="img" aria-label={weeks.map((week) => t('Week {0}: {1}', [week.number, week.workouts])).join(', ')}>

@@ -18,7 +18,7 @@ export function ProgressCard({ progress, award, frame }: { progress: Progress; a
     <section className={styles.card} data-testid="progressCard">
       <div className={styles.cardTop}>
         <span className={styles.rank}>
-          <RankIcon size={14} aria-hidden /> {t(shown.rank.name).toUpperCase()}
+          <RankIcon size={14} aria-hidden /> {t(shown.rank.name)}
         </span>
         <button type="button" className={styles.info} onClick={() => setRules(true)} aria-label={t('Ranks and workout XP')}>
           <Info size={18} aria-hidden="true" />

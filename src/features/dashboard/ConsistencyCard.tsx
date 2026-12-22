@@ -14,7 +14,7 @@ export function ConsistencyCard({ weeks }: { weeks: TrainingWeek[] }) {
     <section className={styles.card}>
       <div className={styles.cardHeader}>
         <h3>{t('Consistency')}</h3>
-        <span className={styles.eyebrow}>{t('6 WEEKS')}</span>
+        <span className={styles.eyebrow}>{t('6 weeks')}</span>
       </div>
       <ul className={styles.chart} aria-label={t('Consistency')}>
         {weeks.map((week) => (

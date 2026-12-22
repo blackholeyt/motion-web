@@ -47,7 +47,7 @@ export function WorkoutPicker({ open, onClose }: { open: boolean; onClose: () =>
           <>
             <Choice title={t('Freestyle cardio')} subtitle={t('Choose an activity and log your session')} icon={<Footprints size={24} />} prominent onClick={() => go('/cardio')} testID="Freestyle cardio" />
             <div className={styles.pickerHead}>
-              <span>{t('YOUR BLUEPRINTS')}</span>
+              <span>{t('Your blueprints')}</span>
               <TextButton onClick={() => go('/blueprints')}>{t('Manage')}</TextButton>
             </div>
             {blueprints.length === 0 && <p className={styles.emptyBox}>{t('No cardio blueprints yet. Start freestyle or create a plan in Blueprints.')}</p>}
@@ -62,7 +62,7 @@ export function WorkoutPicker({ open, onClose }: { open: boolean; onClose: () =>
               <Sparkles size={16} aria-hidden="true" /> {t('Browse Starter Plans')}
             </button>
             <div className={styles.pickerHead}>
-              <span>{t('YOUR BLUEPRINTS')}</span>
+              <span>{t('Your blueprints')}</span>
               <TextButton onClick={() => go('/blueprints')}>{t('Manage')}</TextButton>
             </div>
             {blueprints.length === 0 && <p className={styles.emptyBox}>{t('No strength blueprints yet. Start freestyle or create a plan in Blueprints.')}</p>}

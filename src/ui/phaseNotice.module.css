@@ -5,8 +5,8 @@
   margin: 0;
   padding: 14px 16px;
   border: 1px dashed var(--border);
-  border-radius: var(--radius-button);
-  font-size: 0.8125rem;
+  border-radius: var(--radius-m);
+  font-size: var(--text-s);
   color: var(--secondary-text);
 }
 

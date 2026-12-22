@@ -1,3 +1,4 @@
+@import '@fontsource-variable/red-hat-display';
 @import './theme.css';
 
 *,
@@ -17,11 +18,19 @@ body {
   background: var(--background);
   color: var(--text);
   font-family: var(--font);
-  font-size: 1.0625rem;
+  font-size: var(--text-m);
   line-height: 1.35;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 button,

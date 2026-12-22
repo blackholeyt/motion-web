@@ -16,7 +16,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.8125rem;
+  font-size: var(--text-s);
   font-weight: 600;
 }
 
@@ -44,5 +44,5 @@
 
 .preparing p {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: var(--text-s);
 }

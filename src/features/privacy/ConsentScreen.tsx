@@ -32,7 +32,7 @@ export function ConsentScreen() {
   return (
     <>
       <OnboardingPage
-        category="PRIVACY"
+        category="Privacy"
         title={t('Your data stays yours.')}
         detail={t('Before you start: what Motion stores and where.')}
         icon={ShieldCheck}

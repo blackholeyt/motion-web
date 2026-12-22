@@ -13,14 +13,14 @@ import { TrainingBlueprintChoices, TrainingPlanEditor } from '../plan/TrainingPl
 import styles from './dashboard.module.css'
 import { SkeletonBlock } from '../../ui/Skeleton'
 
-/** DashboardStartButton.swift: the jade "YOUR NEXT SESSION" card. */
+/** DashboardStartButton.swift: the jade "Your next session" card. */
 export function StartButton({ title, subtitle, onClick, testID }: { title: string; subtitle?: string; onClick: () => void; testID: string }) {
   const { t } = useT()
   return (
     <button type="button" className={styles.start} onClick={onClick} data-testid={testID}>
       <span className={styles.startTop}>
         <span className={styles.startLabel}>
-          <Dumbbell size={14} aria-hidden="true" /> {t('YOUR NEXT SESSION')}
+          <Dumbbell size={14} aria-hidden="true" /> {t('Your next session')}
         </span>
         <span className={styles.startArrow} aria-hidden="true">
           <ArrowUpRight size={22} />

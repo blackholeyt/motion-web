@@ -16,6 +16,7 @@
     "test:delete-live": "vitest run supabase/tests/deleteAccount.live.test.ts"
   },
   "dependencies": {
+    "@fontsource-variable/red-hat-display": "^5.3.1",
     "@supabase/supabase-js": "^2.118.0",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",

@@ -21,7 +21,7 @@ export function WeightCelebration({ result, unit, preview = false, onContinue }:
   return (
     <div className={styles.celebration} data-testid="weightCelebration">
       <div className={styles.celebrationBody}>
-        <Masthead category={t('BODY WEIGHT')} accent={goal ? 'var(--achievement)' : 'var(--action)'} />
+        <Masthead category={t('Body weight')} accent={goal ? 'var(--achievement)' : 'var(--action)'} />
         {goal && <Trophy size={64} className={styles.trophy} aria-hidden="true" />}
         {preview && <p className={styles.caption}>{t('Preview · Your data stays unchanged')}</p>}
         <div className={styles.headline}>
@@ -29,7 +29,7 @@ export function WeightCelebration({ result, unit, preview = false, onContinue }:
           <p className={styles.muted}>{t(detail)}</p>
         </div>
         <section className={`${styles.card} ${styles.centered}`}>
-          <span className={styles.eyebrow}>{t(goal ? 'TARGET WEIGHT' : 'SAVED MEASUREMENT')}</span>
+          <span className={styles.eyebrow}>{t(goal ? 'Target weight' : 'Saved measurement')}</span>
           <span className={styles.bigWeight} data-testid="savedWeight">
             {loadLabel(unit, result.achievedTarget ?? result.kilograms, locale)}
           </span>
