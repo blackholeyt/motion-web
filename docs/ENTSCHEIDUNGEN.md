@@ -145,3 +145,12 @@
 | 3 | Rekorde | Eine Zeile pro Übung ohne Krone. Ein Tipp öffnet die Detailseite, das Gewichtsziel wird dort bearbeitet. |
 | 4 | Detailseite pro Übung | `#/progress/:id` mit bestem Satz, Ziel, Verlauf und allen Einheiten. Reine Aufzeichnungen, keine geschätzte Maximalkraft. |
 | 5 | XP und Level | Auf der Übersicht kompakter und ohne Grün bei der XP-Zahl. Ränge weiter über den Info-Knopf. |
+
+## UI-Überarbeitung, Phase 5 (22.12.2026)
+
+| Nr | Punkt | Umsetzung |
+|---|---|---|
+| 1 | Routinenliste | Routinen stehen oben, mit Übungen und letztem Training. Trainingsplan, Einstiegspläne und freies Training folgen darunter. |
+| 2 | Übungszeilen | Eine kompakte Zeile pro Übung (`entrySummary`). Antippen öffnet ein Blatt mit Sätzen, Zielen, Pause, Notizen, Supersatz und Position. Gespeichert wird erst mit „Speichern“. |
+| 3 | Sortieren | Ziehen am Griff (`useReorder`), ohne zusätzliche Bibliothek. Alternativen ohne Ziehen: Pfeiltasten auf dem Griff und das Feld „Position“ im Blatt. |
+| 4 | Übung hinzufügen | Ein Eintrag statt zwei: Der Katalog enthielt die eigenen Übungen ohnehin. Schon enthaltene eigene Übungen werden dort ausgeblendet. |

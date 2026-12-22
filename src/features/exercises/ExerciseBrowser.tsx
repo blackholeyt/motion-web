@@ -10,7 +10,7 @@ import { Group, RowButton, SelectRow, TextButton } from '../../ui/controls'
 import styles from './exercises.module.css'
 
 /** ExerciseBrowser.swift: your exercises plus the 36-movement starter catalogue, with search and filters. */
-export function ExerciseBrowser({ requiresLogging = false, onSelect }: { requiresLogging?: boolean; onSelect: (exercise: Exercise) => void }) {
+export function ExerciseBrowser({ requiresLogging = false, hidden = [], onSelect }: { requiresLogging?: boolean; /** Own exercises that are already chosen. */ hidden?: string[]; onSelect: (exercise: Exercise) => void }) {
   const { t } = useT()
   const library = [...(useLibrary() ?? [])].sort(byExerciseLabel(t))
   const [filter, setFilter] = useState<ExerciseFilter>(emptyFilter)
@@ -58,7 +58,7 @@ export function ExerciseBrowser({ requiresLogging = false, onSelect }: { require
         />
       </Group>
       <Group title={t('Your exercises')}>
-        {library.filter((exercise) => found(exercise)).map((exercise) => (
+        {library.filter((exercise) => !hidden.includes(exercise.id) && found(exercise)).map((exercise) => (
           <RowButton key={exercise.id} tone="plain" onClick={() => onSelect(exercise)} disabled={requiresLogging && !supportsLogging(exercise)}>
             <span className={styles.stack}>
               <span>{exerciseLabel(t, exercise.name)}</span>
