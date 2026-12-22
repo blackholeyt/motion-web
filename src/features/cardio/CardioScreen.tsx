@@ -27,7 +27,7 @@ export function CardioScreen() {
       <Loading page>
         <SkeletonBar />
         <SkeletonBlock height={34} width="60%" />
-        <SkeletonBlock height={260} radius="var(--radius-card)" />
+        <SkeletonBlock height={260} radius="var(--radius-l)" />
       </Loading>
     )
   return <CardioSession key={blueprint?.id ?? 'freestyle'} blueprint={blueprint} activity={params.get('activity') ?? 'Running'} />

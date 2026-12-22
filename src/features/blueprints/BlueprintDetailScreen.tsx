@@ -43,8 +43,8 @@ export function BlueprintDetailScreen() {
     return (
       <Loading>
         <SkeletonBlock height={34} width="55%" />
-        <SkeletonBlock height={52} radius="var(--radius-button)" />
-        <SkeletonBlock height={220} radius="var(--radius-button)" />
+        <SkeletonBlock height={52} radius="var(--radius-m)" />
+        <SkeletonBlock height={220} radius="var(--radius-m)" />
       </Loading>
     )
   if (blueprint === null || blueprint.deleted_at) return <p>{t('Workout unavailable')}</p>

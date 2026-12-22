@@ -27,74 +27,103 @@
   white-space: pre-line;
 }
 
-.start {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-  padding: 24px;
-  border: 0;
-  border-radius: var(--radius-l);
-  background: var(--action-fill);
-  color: var(--on-action);
-  text-align: left;
-}
-
-.start:disabled {
-  cursor: default;
-}
-
-.startTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.startLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--text-xs);
-  font-weight: 600;
-}
-
-.startArrow {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-full);
-  background: rgb(0 0 0 / 7%);
-}
-
-.startTitle {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: 600;
-}
-
-.startSubtitle {
-  font-size: var(--text-s);
-  color: var(--on-action-secondary);
-}
-
-.start:not(:disabled):active {
-  filter: brightness(0.96);
-}
-
-.startGroup,
 .startCard {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.pastButton,
+.session {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.session p {
+  margin: 0;
+  color: var(--secondary-text);
+}
+
+.sessionTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+  font-size: var(--text-s);
+}
+
+.sessionTop > div {
+  margin: -10px -12px -10px 0;
+}
+
+.session h2 {
+  margin: 4px 0 0;
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.session .sessionDetail {
+  margin-top: 8px;
+  color: var(--text);
+}
+
+.session .sessionExercises {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: var(--text-s);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.sessionActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.sessionStart,
+.sessionOther {
+  min-height: 54px;
+  border: 0;
+  border-radius: var(--radius-m);
+  font-weight: 600;
+}
+
+.sessionStart {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--action-fill);
+  color: var(--on-action);
+}
+
+.sessionStart:active {
+  filter: brightness(0.96);
+}
+
+.sessionOther {
+  padding: 0 18px;
+  background: var(--selected);
+  color: var(--text);
+}
+
+.startLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
 .link {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
   gap: 8px;
   min-height: var(--tap);
   border: 0;
@@ -102,19 +131,6 @@
   color: var(--secondary-text);
   font-size: var(--text-s);
   font-weight: 500;
-}
-
-.link {
-  color: var(--action);
-}
-
-.planRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-left: 8px;
-  font-size: var(--text-xs);
-  color: var(--secondary-text);
 }
 
 .problem {
@@ -346,15 +362,11 @@
     line-height: 1.2;
   }
 
-  .start {
-    padding: 20px;
-  }
-
-  .startTop {
-    margin-bottom: 14px;
-  }
-
-  .startTitle {
+  .session h2 {
     font-size: var(--text-xl);
+  }
+
+  .sessionActions {
+    margin-top: 14px;
   }
 }

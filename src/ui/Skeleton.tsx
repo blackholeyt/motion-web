@@ -5,13 +5,13 @@ import styles from './skeleton.module.css'
 interface BlockProps {
   height: number | string
   width?: number | string
-  /** A CSS length or a theme variable, e.g. `var(--radius-card)`. */
+  /** A CSS length or a theme variable, e.g. `var(--radius-l)`. */
   radius?: string
   testID?: string
 }
 
 /** A grey shape in place of content that is still loading. Decorative: hidden from screen readers. */
-export function SkeletonBlock({ height, width, radius = 'var(--radius-input)', testID }: BlockProps) {
+export function SkeletonBlock({ height, width, radius = 'var(--radius-s)', testID }: BlockProps) {
   const style: CSSProperties = { height, width, borderRadius: radius }
   return <span className={styles.block} style={style} aria-hidden="true" data-testid={testID} />
 }
