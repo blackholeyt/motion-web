@@ -71,15 +71,12 @@ export async function removeEntry(entry: BlueprintExercise) {
   await softDelete('blueprint_exercises', [entry.id])
 }
 
-export async function moveEntry(entries: BlueprintEntry[], index: number, offset: number) {
-  const target = index + offset
-  if (target < 0 || target >= entries.length) return
-  const reordered = [...entries]
-  const [moved] = reordered.splice(index, 1)
-  reordered.splice(target, 0, moved!)
+/** Stores the order given by entry IDs. Reads the current positions itself, so quick changes in a row all count. */
+export async function orderEntries(ids: string[]) {
   await transaction(async () => {
-    for (const [order, { entry }] of reordered.entries()) {
-      if (entry.sort_order !== order) await update<BlueprintExercise>('blueprint_exercises', entry.id, { sort_order: order })
+    const entries = await db.blueprint_exercises.bulkGet(ids)
+    for (const [order, entry] of entries.entries()) {
+      if (entry && entry.sort_order !== order) await update<BlueprintExercise>('blueprint_exercises', entry.id, { sort_order: order })
     }
   })
 }

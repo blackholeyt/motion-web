@@ -9,7 +9,7 @@ import { deleteWorkout, saveHistoryEdit } from '../../store/history'
 import { useProfile } from '../../store/profile'
 import { ConfirmDialog, Sheet } from '../../ui/Sheet'
 import { Group, RowButton, SelectRow, TextButton, TextRow, Toggle } from '../../ui/controls'
-import { supersetOptions } from '../blueprints/BlueprintDetailScreen'
+import { supersetOptions } from '../blueprints/supersets'
 import { loadSession } from '../workout/session'
 import styles from './history.module.css'
 
